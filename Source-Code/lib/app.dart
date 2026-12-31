@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/archive_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/phrases_screen.dart';
@@ -45,13 +46,14 @@ class _DialoraAppState extends State<DialoraApp> {
         bookmarks: _bookmarks,
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
-        onExploreTap: () => setState(() => _selectedIndex = 1),
+        onExploreTap: () => setState(() => _selectedIndex = 2),
       ),
       ExploreScreen(
         bookmarks: _bookmarks,
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
       ),
+      DialectArchiveScreen(bookmarks: _bookmarks),
       PhrasesScreen(bookmarks: _bookmarks),
       SavedScreen(bookmarks: _bookmarks),
     ];
@@ -78,6 +80,11 @@ class _DialoraAppState extends State<DialoraApp> {
               icon: Icon(Icons.explore_outlined),
               selectedIcon: Icon(Icons.explore),
               label: 'Explore',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.archive_outlined),
+              selectedIcon: Icon(Icons.archive),
+              label: 'Archive',
             ),
             NavigationDestination(
               icon: Icon(Icons.forum_outlined),

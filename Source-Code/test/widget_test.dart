@@ -15,6 +15,7 @@ void main() {
 
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('Archive'), findsOneWidget);
     expect(find.text('Phrases'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);
     expect(find.text('Discover the voices behind every region'), findsOneWidget);
@@ -29,5 +30,19 @@ void main() {
 
     expect(find.text('1 result for "Scots"'), findsOneWidget);
     expect(find.text('Scots'), findsOneWidget);
+  });
+
+  testWidgets('Archive tab displays dialect cards with name, region, and language',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Archive'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dialect Archive'), findsOneWidget);
+    expect(find.text('Kongu Tamil'), findsOneWidget);
+    expect(find.text('Coimbatore & Erode, India'), findsOneWidget);
+    expect(find.text('Tamil'), findsWidgets);
   });
 }
