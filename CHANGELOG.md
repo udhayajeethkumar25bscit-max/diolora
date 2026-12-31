@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6dab992] - 2026-12-31 13:22:58 IST
+
+- **Progression**: `c05cddf` --> `59d50a6` --> `6dab992`
+- **Old Commit Hash**: `c05cddf`
+- **New Commit Hash**: `6dab992`
+- **Timestamp (IST)**: `2026-12-31 13:22:58 IST`
+- **Commit Message**: `fix(audio): enable real TTS playback for all audio play buttons`
+
+### Progression Summary
+Added `flutter_tts` (`4.2.5`) to `pubspec.yaml` and replaced the timer-only stub in `AudioPlaybackService` with real speech synthesis using completion, cancel, and error handlers.
+Mapped dialect names to BCP-47 speech locales (`ta-IN`, `ml-IN`, `hi-IN`, `en-GB`, `en-US`) and lowered speech rate to `0.45` for clear pronunciation.
+Audited and updated all audio play button call sites (`DialectDetailScreen`, `PhrasesScreen`, `SavedScreen`, `LearnTodayCard`, `QuizScreen`, and `SubmitWordScreen`) to pass dialect locales and speak both expression and example text.
+Added a safe fallback timer for headless/test environments without native TTS plugins, updated `widget_test.dart` to test play/stop toggling, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__13-00-04.log` grew to 793 bytes during this session.
+It records the prompt asking to check and fix all audio play buttons and test playback, directly matching commit `6dab992`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [c05cddf] - 2026-12-31 13:14:20 IST
 
 - **Progression**: `baae69f` --> `6d6822a` --> `c05cddf`
