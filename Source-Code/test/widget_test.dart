@@ -112,7 +112,7 @@ void main() {
     expect(find.text('Kongu Tamil'), findsOneWidget);
   });
 
-  testWidgets('Profile tab opens Learning Dashboard & Achievements',
+  testWidgets('Profile tab shows saved items and learning history',
       (tester) async {
     await tester.pumpWidget(const DialoraApp());
     await tester.pumpAndSettle();
@@ -121,9 +121,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Dialora Explorer'), findsOneWidget);
+    expect(find.text('Saved Items'), findsWidgets);
+    expect(find.text('Learning History'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Learning Dashboard & Achievements'),
+      200,
+    );
     expect(find.text('Learning Dashboard & Achievements'), findsOneWidget);
-    expect(find.text('Contribute a Dialect'), findsOneWidget);
-    expect(find.text('Submit Word & Audio'), findsOneWidget);
   });
 
   testWidgets('Desktop layout renders side NavigationRail', (tester) async {

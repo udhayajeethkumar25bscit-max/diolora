@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/dialect_data.dart';
 import '../models/achievement_models.dart';
 import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import 'contribute_screen.dart';
 import 'dashboard_screen.dart';
+import 'dialect_detail_screen.dart';
 import 'submit_word_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -49,6 +51,14 @@ class ProfileScreen extends StatelessWidget {
         builder: (context, _) {
           final achievements = buildAchievements(bookmarks);
           final unlocked = achievements.where((a) => a.unlocked).length;
+          final favoriteDialects = dialectRegions
+              .where((region) => bookmarks.isDialectFavorite(region.id))
+              .toList(growable: false);
+          final savedPhrases = allPhrases
+              .where((phrase) => bookmarks.isSaved(phrase.id))
+              .toList(growable: false);
+          final learningHistory = bookmarks.completedActivities;
+          final totalSaved = favoriteDialects.length + savedPhrases.length;
 
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -77,7 +87,7 @@ class ProfileScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              '$unlocked/${achievements.length} achievements • ${bookmarks.completedActivityCount} activities done',
+                              '$unlocked/${achievements.length} achievements • ${learningHistory.length} activities done',
                               style: textTheme.bodySmall?.copyWith(
                                 color: scheme.onSurfaceVariant,
                               ),
@@ -94,15 +104,15 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _ProfileStat(
-                      label: 'Favorites',
-                      value: '${bookmarks.favoriteDialectCount}',
+                      label: 'Saved Items',
+                      value: '$totalSaved',
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: _ProfileStat(
-                      label: 'Phrases',
-                      value: '${bookmarks.count}',
+                      label: 'History',
+                      value: '${learningHistory.length}',
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -115,6 +125,136 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Text(
+                    'Saved Items',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const Spacer(),
+                  Chip(
+                    label: Text('$totalSaved saved'),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              if (totalSaved == 0)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      'No saved dialects or phrases yet. Tap a heart or bookmark while exploring to see them here.',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                )
+              else ...[
+                for (final region in favoriteDialects)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
+                      dense: true,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => DialectDetailScreen(
+                              region: region,
+                              bookmarks: bookmarks,
+                              audio: audio,
+                            ),
+                          ),
+                        );
+                      },
+                      leading: const Icon(
+                        Icons.favorite,
+                        color: Color(0xFFD32F2F),
+                        size: 20,
+                      ),
+                      title: Text(
+                        region.name,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text('${region.language} • ${region.state}'),
+                      trailing: const Icon(Icons.chevron_right),
+                    ),
+                  ),
+                for (final phrase in savedPhrases)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      dense: true,
+                      leading: Icon(
+                        Icons.bookmark,
+                        color: scheme.primary,
+                        size: 20,
+                      ),
+                      title: Text(
+                        phrase.expression,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(
+                        '${phrase.dialectName} • ${phrase.englishMeaning}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+              ],
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  Text(
+                    'Learning History',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const Spacer(),
+                  Chip(
+                    label: Text('${learningHistory.length} records'),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              if (learningHistory.isEmpty)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      'Complete a daily lesson, quiz, matching game, or contribution to build your learning history.',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                )
+              else
+                for (final entry in learningHistory)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      dense: true,
+                      leading: Icon(
+                        Icons.history_edu_outlined,
+                        color: scheme.primary,
+                        size: 20,
+                      ),
+                      title: Text(
+                        entry,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ),
               const SizedBox(height: 20),
               Text(
                 'Your Workspace',
