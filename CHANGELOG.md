@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a852701] - 2026-12-31 12:41:47 IST
+
+- **Progression**: `ced27fe` --> `0b1b296` --> `a852701`
+- **Old Commit Hash**: `ced27fe`
+- **New Commit Hash**: `a852701`
+- **Timestamp (IST)**: `2026-12-31 12:41:47 IST`
+- **Commit Message**: `feat(contribute): add form for submitting dialect information`
+
+### Progression Summary
+Added `DialectContribution` (`Source-Code/lib/models/contribution_model.dart`) with JSON serialization for local persistence.
+Extended `BookmarkService` to save submitted dialects offline via `SharedPreferences` (`dialora_dialect_contributions`) and automatically record each submission as a completed activity.
+Created `ContributeDialectScreen` (`Source-Code/lib/screens/contribute_screen.dart`) with validated fields for dialect name, region, state, language, sample word, meaning, and description/history, plus a **Your Submissions** list below the form.
+Added a **Contribute a Dialect** card on `HomeScreen`, updated `widget_test.dart`, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 3,414 bytes during this session.
+The latest line records `prompt 15. add a contribution form for users to submit dialects information. push and commit this into my github repositary`, directly matching commit `a852701`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [ced27fe] - 2026-12-31 12:40:02 IST
 
 - **Progression**: `2c1e72b` --> `4ce57bf` --> `ced27fe`
