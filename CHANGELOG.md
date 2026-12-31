@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [32150a7] - 2026-12-31 12:53:45 IST
+
+- **Progression**: `a9c0e61` --> `98b056d` --> `32150a7`
+- **Old Commit Hash**: `a9c0e61`
+- **New Commit Hash**: `32150a7`
+- **Timestamp (IST)**: `2026-12-31 12:53:45 IST`
+- **Commit Message**: `feat(nav): simplify navigation to Home, Explore, Learn, Favorite, and Profile`
+
+### Progression Summary
+Aligned both mobile `NavigationBar` and desktop `NavigationRail` in `app.dart` to the exact five destinations: **Home**, **Explore**, **Learn**, **Favorite**, and **Profile**.
+Added `LearnScreen` (`Source-Code/lib/screens/learn_screen.dart`) combining **Learn Today**, **Dialect Word Quiz**, **Word Matching Game**, **Phrase Library**, and **Region Maps**.
+Added `ProfileScreen` (`Source-Code/lib/screens/profile_screen.dart`) featuring learner stats, **Learning Dashboard & Achievements**, **Contribute a Dialect**, **Submit Word & Audio**, and a **Dark Mode** switch.
+Updated `widget_test.dart` to test all five navigation destinations, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 4,605 bytes during this session.
+The latest line records `prompt 22. add simple navigation for home, explore, learn, favorite and profile. push and commit this into my github repositary`, directly matching commit `32150a7`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [a9c0e61] - 2026-12-31 12:51:44 IST
 
 - **Progression**: `0abc179` --> `fe511dc` --> `a9c0e61`
