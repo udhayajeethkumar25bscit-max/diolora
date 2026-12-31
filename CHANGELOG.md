@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ee007c7] - 2026-12-31 12:13:30 IST
+
+- **Progression**: `a95a8d8` --> `ee007c7`
+- **Old Commit Hash**: `a95a8d8`
+- **New Commit Hash**: `ee007c7`
+- **Timestamp (IST)**: `2026-12-31 12:13:30 IST`
+- **Commit Message**: `feat(dialora): create simple regional dialect explorer app`
+
+### Progression Summary
+Replaced the RainWater Calculator template with the Dialora regional dialect explorer app in `Source-Code/`.
+Added dialect models, curated seed data for six regional dialects (Kongu Tamil, Madurai Tamil, Malabar Malayalam, Dakhni, Bhojpuri, and Scots), and a Material 3 light/dark theme.
+Built Explore, Dialect Detail, Phrases, and Saved screens with search, language/category filters, and offline-first bookmark persistence via `SharedPreferences`.
+Removed unused template screens, updated `pubspec.yaml` and `test/widget_test.dart`, and verified zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` (536 bytes) is the newest log for this session.
+It captures the prompt request to push and commit the Dialora changes to GitHub, matching the scope of `ee007c7`.
+It also shows the user drafting upcoming prompts (home search bar, dialect archive cards, and filters) for subsequent commits.
+The older `2026-12-31__11-54-24.log` (699 bytes) remains untracked and excluded from the commit.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
