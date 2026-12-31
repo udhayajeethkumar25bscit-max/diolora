@@ -6,6 +6,7 @@ import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/learn_today_card.dart';
 import 'dialect_detail_screen.dart';
+import 'quiz_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -241,6 +242,32 @@ class _HomeScreenState extends State<HomeScreen> {
                   onToggleComplete: () =>
                       setState(() => _lessonCompleted = !_lessonCompleted),
                   onOpenLesson: () => _openDialect(todayRegion),
+                ),
+                const SizedBox(height: 12),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => QuizScreen(audio: widget.audio),
+                        ),
+                      );
+                    },
+                    leading: CircleAvatar(
+                      backgroundColor: scheme.primaryContainer,
+                      foregroundColor: scheme.onPrimaryContainer,
+                      child: const Icon(Icons.quiz_outlined),
+                    ),
+                    title: const Text(
+                      'Dialect Word Quiz',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Test your knowledge with 5 quick questions',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Container(

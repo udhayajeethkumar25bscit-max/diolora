@@ -109,4 +109,17 @@ void main() {
 
     expect(find.text('Playing...'), findsOneWidget);
   });
+
+  testWidgets('Dialect Word Quiz opens from Home screen', (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Dialect Word Quiz'), 200);
+    await tester.tap(find.text('Dialect Word Quiz'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dialect Quiz'), findsOneWidget);
+    expect(find.text('Question 1 of 5'), findsOneWidget);
+    expect(find.text('What does this word mean?'), findsOneWidget);
+  });
 }
