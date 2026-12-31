@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7f30e3d] - 2026-12-31 12:57:45 IST
+
+- **Progression**: `5f417f6` --> `d51e75a` --> `7f30e3d`
+- **Old Commit Hash**: `5f417f6`
+- **New Commit Hash**: `7f30e3d`
+- **Timestamp (IST)**: `2026-12-31 12:57:45 IST`
+- **Commit Message**: `feat(feedback): add feedback and reporting option for incorrect info`
+
+### Progression Summary
+Added `FeedbackReport` (`Source-Code/lib/models/feedback_report_model.dart`) with JSON serialization for offline storage.
+Extended `BookmarkService` to save submitted feedback and issue reports via `SharedPreferences` (`dialora_feedback_reports`) and record them in **Learning History**.
+Created `FeedbackScreen` (`Source-Code/lib/screens/feedback_screen.dart`) with dialect selector, issue type picker (`Incorrect Meaning`, `Pronunciation Issue`, `History / Cultural Note`, `Audio Clip`, `Other`), details field, and a **Submitted Reports** list.
+Added entry points in the `DialectDetailScreen` app bar (pre-filled with that dialect) and `ProfileScreen`, updated `widget_test.dart`, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 4,916 bytes during this session.
+The latest line records `prompt 24. add a feedback and reporting option for incorrect information. push and commit this into my github repositary`, directly matching commit `7f30e3d`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [5f417f6] - 2026-12-31 12:55:18 IST
 
 - **Progression**: `32150a7` --> `f4795a6` --> `5f417f6`
