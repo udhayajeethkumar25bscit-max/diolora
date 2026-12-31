@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3faa58a] - 2026-12-31 12:36:46 IST
+
+- **Progression**: `643aaf2` --> `306ed27` --> `3faa58a`
+- **Old Commit Hash**: `643aaf2`
+- **New Commit Hash**: `3faa58a`
+- **Timestamp (IST)**: `2026-12-31 12:36:46 IST`
+- **Commit Message**: `feat(dashboard): add personal learning dashboard`
+
+### Progression Summary
+Added `LearningDashboardScreen` (`Source-Code/lib/screens/dashboard_screen.dart`) showing overall saved collection progress, favorite dialects count, saved phrases count, languages, and sample words.
+Included a **Progress by Dialect** breakdown with per-dialect phrase progress bars and favorite indicators.
+Added quick-launch buttons for **Start Quiz** and **Match Words**, and wired the dashboard icon button into the `HomeScreen` app bar.
+Updated `widget_test.dart` to verify opening the Learning Dashboard, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 2,913 bytes during this session.
+The latest line records `prompt 12. add a personal learning dashboard. push and commit this into my github repositary.`, directly matching commit `3faa58a`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [643aaf2] - 2026-12-31 12:35:22 IST
 
 - **Progression**: `f6bd8e7` --> `301b4c1` --> `643aaf2`
