@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2c1e72b] - 2026-12-31 12:38:29 IST
+
+- **Progression**: `3faa58a` --> `b8fc089` --> `2c1e72b`
+- **Old Commit Hash**: `3faa58a`
+- **New Commit Hash**: `2c1e72b`
+- **Timestamp (IST)**: `2026-12-31 12:38:29 IST`
+- **Commit Message**: `feat(progress): show saved dialects and completed activities`
+
+### Progression Summary
+Extended `BookmarkService` (`Source-Code/lib/services/bookmark_service.dart`) with offline `SharedPreferences` persistence for **Completed Activities** (`dialora_completed_activities`, capped at the latest 20 entries).
+Wired activity recording into `HomeScreen` (**Learn Today** marked learned), `QuizScreen` (final score), and `MatchingGameScreen` (pairs and attempt count).
+Displayed **Completed Activities** alongside **Favorite Dialects** and **Saved Phrases** on `SavedScreen`, and added an **Activities Done** metric plus recent list on `LearningDashboardScreen`.
+Added a widget test in `widget_test.dart` verifying completed activities appear in the **Saved** tab, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 3,077 bytes during this session.
+The latest line records `prompt 13. show users their saved dialect and completed activities. push and commit this into my github repositary.`, directly matching commit `2c1e72b`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [3faa58a] - 2026-12-31 12:36:46 IST
 
 - **Progression**: `643aaf2` --> `306ed27` --> `3faa58a`
