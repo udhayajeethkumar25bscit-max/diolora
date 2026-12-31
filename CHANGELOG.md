@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5f417f6] - 2026-12-31 12:55:18 IST
+
+- **Progression**: `32150a7` --> `f4795a6` --> `5f417f6`
+- **Old Commit Hash**: `32150a7`
+- **New Commit Hash**: `5f417f6`
+- **Timestamp (IST)**: `2026-12-31 12:55:18 IST`
+- **Commit Message**: `feat(profile): show saved items and learning history on user profile`
+
+### Progression Summary
+Enhanced `ProfileScreen` (`Source-Code/lib/screens/profile_screen.dart`) to display a dedicated **Saved Items** section combining favorite dialects (tappable to open `DialectDetailScreen`) and bookmarked phrases.
+Added a **Learning History** section on Profile showing the learner's completed lessons, quizzes, matching games, and contributions with friendly empty-state guidance.
+Updated the profile stat tiles to highlight **Saved Items**, **History**, and **Contributed** counts alongside live count chips.
+Updated `widget_test.dart` to verify both sections render on Profile, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 4,777 bytes during this session.
+The latest line records `prompt 23. create a user profile showing saved items and learning history. push and commit this into my github repositary`, directly matching commit `5f417f6`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [32150a7] - 2026-12-31 12:53:45 IST
 
 - **Progression**: `a9c0e61` --> `98b056d` --> `32150a7`
