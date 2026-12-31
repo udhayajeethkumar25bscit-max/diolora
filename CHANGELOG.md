@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d921e4c] - 2026-12-31 14:36:07 IST
+
+- **Progression**: `d464ac3` --> `e7db10b` --> `d921e4c`
+- **Old Commit Hash**: `d464ac3`
+- **New Commit Hash**: `d921e4c`
+- **Timestamp (IST)**: `2026-12-31 14:36:07 IST`
+- **Commit Message**: `docs(readme): add professional README.md for Dialora`
+
+### Progression Summary
+Replaced the placeholder template `README.md` with professional, project-accurate documentation for **Dialora**.
+Documented all features built across Prompts 1–28, including the 5-tab navigation, responsive layout, accessibility shortcuts, TTS audio playback, region maps, pronunciation symbol guide, learning games, dashboard, achievements, and contribution/feedback forms.
+Added the curated dialects table, design palette/brand overview, tech stack, full `Source-Code/` directory tree, setup commands, and verification status.
+Kept `apk/README.md` and untracked keylogger logs untouched.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__14-26-15.log` grew to 941 bytes during this session.
+It records typing `prompt 29. create a professional README.md for the dialora project. commit and push this into my github repositary.`, directly matching commit `d921e4c`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [d464ac3] - 2026-12-31 14:34:15 IST
 
 - **Progression**: `6dab992` --> `81f6c04` --> `d464ac3`
