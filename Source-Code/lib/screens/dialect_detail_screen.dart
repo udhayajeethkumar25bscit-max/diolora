@@ -7,6 +7,7 @@ import '../widgets/audio_play_button.dart';
 import '../widgets/phrase_card.dart';
 import '../widgets/pronunciation_symbol_legend.dart';
 import '../widgets/region_map_widget.dart';
+import 'feedback_screen.dart';
 
 class DialectDetailScreen extends StatelessWidget {
   const DialectDetailScreen({
@@ -29,6 +30,20 @@ class DialectDetailScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(region.name),
         actions: [
+          IconButton(
+            tooltip: 'Report incorrect info',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => FeedbackScreen(
+                    bookmarks: bookmarks,
+                    initialDialect: region.name,
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.flag_outlined),
+          ),
           ListenableBuilder(
             listenable: bookmarks,
             builder: (context, _) {

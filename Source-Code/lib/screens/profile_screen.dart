@@ -7,6 +7,7 @@ import '../services/bookmark_service.dart';
 import 'contribute_screen.dart';
 import 'dashboard_screen.dart';
 import 'dialect_detail_screen.dart';
+import 'feedback_screen.dart';
 import 'submit_word_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -329,6 +330,29 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   subtitle:
                       const Text('Share words, meanings, and audio clips'),
+                  trailing: const Icon(Icons.chevron_right),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => FeedbackScreen(
+                          bookmarks: bookmarks,
+                        ),
+                      ),
+                    );
+                  },
+                  leading: const Icon(Icons.flag_outlined),
+                  title: const Text(
+                    'Feedback & Report Issue',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle:
+                      const Text('Report incorrect meanings or share ideas'),
                   trailing: const Icon(Icons.chevron_right),
                 ),
               ),

@@ -142,4 +142,22 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
   });
+
+  testWidgets('Feedback & Report opens from Dialect details app bar',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Kongu Tamil'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Report incorrect info'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Feedback & Report'), findsOneWidget);
+    expect(find.text('Submit Feedback'), findsOneWidget);
+  });
 }
