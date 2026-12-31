@@ -63,4 +63,19 @@ void main() {
     expect(find.text('Malabar Malayalam'), findsOneWidget);
     expect(find.text('Kongu Tamil'), findsNothing);
   });
+
+  testWidgets('Dialect details page shows history and pronunciation guide',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Archive'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Kongu Tamil'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('History & Origins'), findsOneWidget);
+    expect(find.text('Pronunciation Guide'), findsOneWidget);
+  });
 }

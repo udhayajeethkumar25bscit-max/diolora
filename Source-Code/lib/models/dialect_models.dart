@@ -34,6 +34,8 @@ class DialectRegion {
     required this.state,
     required this.speakers,
     required this.description,
+    required this.history,
+    required this.pronunciationNotes,
     required this.highlightWord,
     required this.accentColor,
     required this.phrases,
@@ -47,6 +49,8 @@ class DialectRegion {
   final String state;
   final String speakers;
   final String description;
+  final String history;
+  final List<String> pronunciationNotes;
   final String highlightWord;
   final Color accentColor;
   final List<DialectPhrase> phrases;

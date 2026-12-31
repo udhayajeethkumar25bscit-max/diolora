@@ -21,6 +21,13 @@ const List<DialectRegion> dialectRegions = [
     speakers: '~10M speakers',
     description:
         'Known for its polite, warm tone and distinctive respectful suffixes like "ng" in everyday speech across western Tamil Nadu.',
+    history:
+        'Kongu Tamil developed in the historic Kongu Nadu region (Coimbatore, Erode, Tiruppur, and Salem). Trade routes through the Palakkad Gap and agrarian traditions helped preserve archaic Tamil terms alongside courteous village idioms.',
+    pronunciationNotes: [
+      'Final polite suffix "-nga" is pronounced softly with a gentle nasal glide.',
+      'Vowels tend to be rounded and unhurried, giving questions a warm, rising lilt.',
+      'Retroflex consonants ("l", "zh") are articulated cleanly in everyday speech.',
+    ],
     highlightWord: 'Ennanga',
     accentColor: Color(0xFFC25E3A),
     phrases: [
@@ -69,6 +76,13 @@ const List<DialectRegion> dialectRegions = [
     speakers: '~8M speakers',
     description:
         'Vibrant, expressive, and affectionate dialect celebrated in Tamil cinema and literature for its bold rhythm and hospitality.',
+    history:
+        'Rooted in the ancient Pandya capital of Madurai, this dialect carries echoes of Sangam-era poetry and centuries of temple-town commerce. Its lively idioms became widely recognized across South India through folk theatre and cinema.',
+    pronunciationNotes: [
+      'Stress falls strongly on the opening syllable of affectionate forms of address.',
+      'Short vowels in casual endings are often clipped for a brisk, conversational tempo.',
+      'Interjections like "le" and "ppu" are spoken briskly with rising intonation.',
+    ],
     highlightWord: 'Vaangappu',
     accentColor: Color(0xFF9C4221),
     phrases: [
@@ -117,6 +131,13 @@ const List<DialectRegion> dialectRegions = [
     speakers: '~7M speakers',
     description:
         'A melodic coastal dialect of northern Kerala with distinct cadence, warmth, and rich culinary vocabulary.',
+    history:
+        'Shaped by centuries of maritime spice trade along the Malabar Coast, this dialect blends native Malayalam roots with subtle Arabic, Portuguese, and Persian loanwords—especially in greetings, commerce, and food.',
+    pronunciationNotes: [
+      'Sentences flow with a sing-song melodic contour rather than heavy syllable stress.',
+      'Soft "dh" and "l" sounds are favored in rapid informal speech.',
+      'Question tags like "-alle" rise sharply at the end for friendly confirmation.',
+    ],
     highlightWord: 'Inakkam',
     accentColor: Color(0xFF2B6CB0),
     phrases: [
@@ -165,6 +186,13 @@ const List<DialectRegion> dialectRegions = [
     speakers: '~15M speakers',
     description:
         'A lively southern variety of Urdu blending Persian, Marathi, Telugu, and Kannada idioms with unmistakable charm.',
+    history:
+        'Dakhni emerged in the medieval Deccan sultanates and flourished in Hyderabad, Bijapur, and Golconda. It became one of the earliest literary varieties of Hindustani before absorbing everyday rhythms from Telugu, Marathi, and Kannada.',
+    pronunciationNotes: [
+      'Retroflex consonants are crisp and direct, especially in emphatic words like "nakko".',
+      'Many final vowel sounds are kept short and punchy compared to northern Urdu.',
+      'Conversational fillers like "miyan" and "haule" carry a relaxed, rhythmic drawl.',
+    ],
     highlightWord: 'Nakko',
     accentColor: Color(0xFF6B46C1),
     phrases: [
@@ -213,6 +241,13 @@ const List<DialectRegion> dialectRegions = [
     speakers: '~51M speakers',
     description:
         'A widely spoken Indo-Aryan language and regional variety famed for its folk songs, humor, and direct warmth.',
+    history:
+        'Spoken across the fertile Bhojpur region of eastern Uttar Pradesh and western Bihar, Bhojpuri preserves a deep oral tradition of folk ballads, seasonal songs, and storytelling that also traveled globally with the 19th-century diaspora.',
+    pronunciationNotes: [
+      'Long "aa" sounds at the end of verbs ("baa", "jaa") are open and resonant.',
+      'The syllable "ba" often replaces standard Hindi "hai" with a crisp stop.',
+      'Questions naturally lift in pitch on the final syllable without changing word order.',
+    ],
     highlightWord: 'Ka haal ba',
     accentColor: Color(0xFF2F855A),
     phrases: [
@@ -261,6 +296,13 @@ const List<DialectRegion> dialectRegions = [
     speakers: '~1.5M speakers',
     description:
         'A richly poetic Germanic variety spoken across Scotland with distinctive vocabulary, crisp rhythm, and playful idioms.',
+    history:
+        'Descended from Early Northern Middle English brought to Scotland in the medieval period, Scots developed independently in royal courts, law, and literature—immortalized by poets like Robert Burns—before branching into distinct regional accents.',
+    pronunciationNotes: [
+      'The "ch" in words like "dreich" is a soft back-throat fricative (like German "Bach").',
+      'Initial "wh" in "whit" is often breathed clearly as "hw".',
+      'The "r" sound is lightly tapped or rolled across most traditional varieties.',
+    ],
     highlightWord: 'Bairn',
     accentColor: Color(0xFF2C7A7B),
     phrases: [
