@@ -80,4 +80,21 @@ void main() {
     expect(find.text('Sample Words & Meanings (4)'), findsOneWidget);
     expect(find.text('Ennanga'), findsOneWidget);
   });
+
+  testWidgets('Audio playback button toggles on dialect phrases',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Phrases'));
+    await tester.pumpAndSettle();
+
+    final listenButton = find.text('Listen').first;
+    expect(listenButton, findsOneWidget);
+
+    await tester.tap(listenButton);
+    await tester.pump();
+
+    expect(find.text('Playing...'), findsOneWidget);
+  });
 }

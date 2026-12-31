@@ -1,13 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/dialect_data.dart';
+import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/phrase_card.dart';
 
 class SavedScreen extends StatelessWidget {
-  const SavedScreen({super.key, required this.bookmarks});
+  const SavedScreen({
+    super.key,
+    required this.bookmarks,
+    required this.audio,
+  });
 
   final BookmarkService bookmarks;
+  final AudioPlaybackService audio;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +28,7 @@ class SavedScreen extends StatelessWidget {
         ),
       ),
       body: ListenableBuilder(
-        listenable: bookmarks,
+        listenable: Listenable.merge([bookmarks, audio]),
         builder: (context, _) {
           final savedPhrases = allPhrases
               .where((phrase) => bookmarks.isSaved(phrase.id))
@@ -76,6 +82,9 @@ class SavedScreen extends StatelessWidget {
                   phrase: phrase,
                   isSaved: true,
                   onToggleSave: () => bookmarks.toggle(phrase.id),
+                  isPlaying: audio.isPlaying(phrase.id),
+                  onToggleAudio: () =>
+                      audio.toggle(phrase.id, text: phrase.example),
                 ),
             ],
           );

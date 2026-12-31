@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/dialect_models.dart';
+import 'audio_play_button.dart';
 
 class PhraseCard extends StatelessWidget {
   const PhraseCard({
@@ -8,12 +9,16 @@ class PhraseCard extends StatelessWidget {
     required this.phrase,
     required this.isSaved,
     required this.onToggleSave,
+    this.isPlaying = false,
+    this.onToggleAudio,
     this.showDialectBadge = true,
   });
 
   final DialectPhrase phrase;
   final bool isSaved;
   final VoidCallback onToggleSave;
+  final bool isPlaying;
+  final VoidCallback? onToggleAudio;
   final bool showDialectBadge;
 
   @override
@@ -125,12 +130,25 @@ class PhraseCard extends StatelessWidget {
                 color: scheme.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text(
-                '"${phrase.example}"',
-                style: textTheme.bodySmall?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                  fontStyle: FontStyle.italic,
-                ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '"${phrase.example}"',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
+                  if (onToggleAudio != null) ...[
+                    const SizedBox(width: 8),
+                    AudioPlayButton(
+                      isPlaying: isPlaying,
+                      onPressed: onToggleAudio!,
+                    ),
+                  ],
+                ],
               ),
             ),
           ],

@@ -2,14 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/dialect_data.dart';
 import '../models/dialect_models.dart';
+import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/dialect_archive_card.dart';
 import 'dialect_detail_screen.dart';
 
 class DialectArchiveScreen extends StatefulWidget {
-  const DialectArchiveScreen({super.key, required this.bookmarks});
+  const DialectArchiveScreen({
+    super.key,
+    required this.bookmarks,
+    required this.audio,
+  });
 
   final BookmarkService bookmarks;
+  final AudioPlaybackService audio;
 
   @override
   State<DialectArchiveScreen> createState() => _DialectArchiveScreenState();
@@ -66,6 +72,7 @@ class _DialectArchiveScreenState extends State<DialectArchiveScreen> {
         builder: (_) => DialectDetailScreen(
           region: region,
           bookmarks: widget.bookmarks,
+          audio: widget.audio,
         ),
       ),
     );

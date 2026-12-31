@@ -5,6 +5,7 @@ import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/phrases_screen.dart';
 import 'screens/saved_screen.dart';
+import 'services/audio_playback_service.dart';
 import 'services/bookmark_service.dart';
 import 'theme/app_theme.dart';
 
@@ -17,6 +18,7 @@ class DialoraApp extends StatefulWidget {
 
 class _DialoraAppState extends State<DialoraApp> {
   final BookmarkService _bookmarks = BookmarkService();
+  final AudioPlaybackService _audio = AudioPlaybackService();
   ThemeMode _themeMode = ThemeMode.light;
   int _selectedIndex = 0;
 
@@ -29,6 +31,7 @@ class _DialoraAppState extends State<DialoraApp> {
   @override
   void dispose() {
     _bookmarks.dispose();
+    _audio.dispose();
     super.dispose();
   }
 
@@ -44,18 +47,20 @@ class _DialoraAppState extends State<DialoraApp> {
     final destinations = <Widget>[
       HomeScreen(
         bookmarks: _bookmarks,
+        audio: _audio,
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
         onExploreTap: () => setState(() => _selectedIndex = 2),
       ),
       ExploreScreen(
         bookmarks: _bookmarks,
+        audio: _audio,
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
       ),
-      DialectArchiveScreen(bookmarks: _bookmarks),
-      PhrasesScreen(bookmarks: _bookmarks),
-      SavedScreen(bookmarks: _bookmarks),
+      DialectArchiveScreen(bookmarks: _bookmarks, audio: _audio),
+      PhrasesScreen(bookmarks: _bookmarks, audio: _audio),
+      SavedScreen(bookmarks: _bookmarks, audio: _audio),
     ];
 
     return MaterialApp(

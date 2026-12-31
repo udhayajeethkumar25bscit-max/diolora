@@ -2,13 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/dialect_data.dart';
 import '../models/dialect_models.dart';
+import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/phrase_card.dart';
 
 class PhrasesScreen extends StatefulWidget {
-  const PhrasesScreen({super.key, required this.bookmarks});
+  const PhrasesScreen({
+    super.key,
+    required this.bookmarks,
+    required this.audio,
+  });
 
   final BookmarkService bookmarks;
+  final AudioPlaybackService audio;
 
   @override
   State<PhrasesScreen> createState() => _PhrasesScreenState();
@@ -46,7 +52,7 @@ class _PhrasesScreenState extends State<PhrasesScreen> {
         ),
       ),
       body: ListenableBuilder(
-        listenable: widget.bookmarks,
+        listenable: Listenable.merge([widget.bookmarks, widget.audio]),
         builder: (context, _) {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -105,6 +111,9 @@ class _PhrasesScreenState extends State<PhrasesScreen> {
                     phrase: phrase,
                     isSaved: widget.bookmarks.isSaved(phrase.id),
                     onToggleSave: () => widget.bookmarks.toggle(phrase.id),
+                    isPlaying: widget.audio.isPlaying(phrase.id),
+                    onToggleAudio: () =>
+                        widget.audio.toggle(phrase.id, text: phrase.example),
                   ),
             ],
           );

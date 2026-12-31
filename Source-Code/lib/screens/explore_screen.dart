@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/dialect_data.dart';
 import '../models/dialect_models.dart';
+import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import 'dialect_detail_screen.dart';
 
@@ -9,11 +10,13 @@ class ExploreScreen extends StatefulWidget {
   const ExploreScreen({
     super.key,
     required this.bookmarks,
+    required this.audio,
     required this.isDarkMode,
     required this.onToggleTheme,
   });
 
   final BookmarkService bookmarks;
+  final AudioPlaybackService audio;
   final bool isDarkMode;
   final VoidCallback onToggleTheme;
 
@@ -171,6 +174,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         builder: (_) => DialectDetailScreen(
                           region: region,
                           bookmarks: widget.bookmarks,
+                          audio: widget.audio,
                         ),
                       ),
                     );

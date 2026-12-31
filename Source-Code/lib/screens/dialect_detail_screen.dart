@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/dialect_models.dart';
+import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
+import '../widgets/audio_play_button.dart';
 import '../widgets/phrase_card.dart';
 
 class DialectDetailScreen extends StatelessWidget {
@@ -9,10 +11,12 @@ class DialectDetailScreen extends StatelessWidget {
     super.key,
     required this.region,
     required this.bookmarks,
+    required this.audio,
   });
 
   final DialectRegion region;
   final BookmarkService bookmarks;
+  final AudioPlaybackService audio;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +26,7 @@ class DialectDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(region.name)),
       body: ListenableBuilder(
-        listenable: bookmarks,
+        listenable: Listenable.merge([bookmarks, audio]),
         builder: (context, _) {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -220,6 +224,16 @@ class DialectDetailScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
+                            const SizedBox(width: 6),
+                            AudioPlayButton(
+                              compact: true,
+                              isPlaying:
+                                  audio.isPlaying('${region.id}-${item.word}'),
+                              onPressed: () => audio.toggle(
+                                '${region.id}-${item.word}',
+                                text: item.word,
+                              ),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 2),
@@ -254,6 +268,9 @@ class DialectDetailScreen extends StatelessWidget {
                   phrase: phrase,
                   isSaved: bookmarks.isSaved(phrase.id),
                   onToggleSave: () => bookmarks.toggle(phrase.id),
+                  isPlaying: audio.isPlaying(phrase.id),
+                  onToggleAudio: () =>
+                      audio.toggle(phrase.id, text: phrase.example),
                   showDialectBadge: false,
                 ),
             ],
