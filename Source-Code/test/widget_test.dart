@@ -19,6 +19,18 @@ void main() {
     expect(find.text('Phrases'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);
     expect(find.text('Discover the voices behind every region'), findsOneWidget);
+    expect(find.text('LEARN TODAY'), findsOneWidget);
+  });
+
+  testWidgets('Learn Today lesson can be marked as learned', (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mark Learned'), findsOneWidget);
+    await tester.tap(find.text('Mark Learned'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Learned!'), findsOneWidget);
   });
 
   testWidgets('Home search bar filters regional dialects', (tester) async {

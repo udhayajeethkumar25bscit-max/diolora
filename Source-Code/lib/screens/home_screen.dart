@@ -4,6 +4,7 @@ import '../data/dialect_data.dart';
 import '../models/dialect_models.dart';
 import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
+import '../widgets/learn_today_card.dart';
 import 'dialect_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -29,6 +30,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
+  bool _lessonCompleted = false;
 
   @override
   void dispose() {
@@ -69,6 +71,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final spotlight = dialectRegions.first;
+    final dayIndex = DateTime.now().day % dialectRegions.length;
+    final todayRegion = dialectRegions[dayIndex];
+    final todayPhrase = todayRegion.phrases.first;
     final matches = _matchingDialects;
     final isSearching = _query.trim().isNotEmpty;
 
@@ -91,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: ListenableBuilder(
-        listenable: widget.bookmarks,
+        listenable: Listenable.merge([widget.bookmarks, widget.audio]),
         builder: (context, _) {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -226,6 +231,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 20),
+                LearnTodayCard(
+                  region: todayRegion,
+                  phrase: todayPhrase,
+                  audio: widget.audio,
+                  isCompleted: _lessonCompleted,
+                  onToggleComplete: () =>
+                      setState(() => _lessonCompleted = !_lessonCompleted),
+                  onOpenLesson: () => _openDialect(todayRegion),
                 ),
                 const SizedBox(height: 20),
                 Container(
