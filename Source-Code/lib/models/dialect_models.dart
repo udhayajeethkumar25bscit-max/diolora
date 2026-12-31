@@ -52,6 +52,8 @@ class DialectRegion {
     required this.speakers,
     required this.description,
     required this.history,
+    required this.culturalContext,
+    required this.culturalHighlights,
     required this.pronunciationNotes,
     required this.sampleWords,
     required this.highlightWord,
@@ -71,6 +73,8 @@ class DialectRegion {
   final String speakers;
   final String description;
   final String history;
+  final String culturalContext;
+  final List<String> culturalHighlights;
   final List<String> pronunciationNotes;
   final List<DialectWord> sampleWords;
   final String highlightWord;

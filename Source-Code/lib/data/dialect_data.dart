@@ -26,6 +26,9 @@ const List<DialectRegion> dialectRegions = [
         'Known for its polite, warm tone and distinctive respectful suffixes like "ng" in everyday speech across western Tamil Nadu.',
     history:
         'Kongu Tamil developed in the historic Kongu Nadu region (Coimbatore, Erode, Tiruppur, and Salem). Trade routes through the Palakkad Gap and agrarian traditions helped preserve archaic Tamil terms alongside courteous village idioms.',
+    culturalContext:
+        'Everyday Kongu speech reflects a deeply respectful, hospitality-first ethos where even strangers are addressed politely. It is woven into harvest gatherings, handloom weaving markets, and beloved regional dishes like arisi paruppu sadam.',
+    culturalHighlights: ['Polite Etiquette', 'Textile Heritage', 'Agrarian Roots'],
     pronunciationNotes: [
       'Final polite suffix "-nga" is pronounced softly with a gentle nasal glide.',
       'Vowels tend to be rounded and unhurried, giving questions a warm, rising lilt.',
@@ -110,6 +113,9 @@ const List<DialectRegion> dialectRegions = [
         'Vibrant, expressive, and affectionate dialect celebrated in Tamil cinema and literature for its bold rhythm and hospitality.',
     history:
         'Rooted in the ancient Pandya capital of Madurai, this dialect carries echoes of Sangam-era poetry and centuries of temple-town commerce. Its lively idioms became widely recognized across South India through folk theatre and cinema.',
+    culturalContext:
+        'Madurai Tamil thrives in bustling late-night food streets, temple festivals, and storytelling circles. Its playful candor and affectionate banter symbolize camaraderie, loyalty, and exuberant southern hospitality.',
+    culturalHighlights: ['Temple Festivals', 'Street Food', 'Folk Theatre'],
     pronunciationNotes: [
       'Stress falls strongly on the opening syllable of affectionate forms of address.',
       'Short vowels in casual endings are often clipped for a brisk, conversational tempo.',
@@ -194,6 +200,9 @@ const List<DialectRegion> dialectRegions = [
         'A melodic coastal dialect of northern Kerala with distinct cadence, warmth, and rich culinary vocabulary.',
     history:
         'Shaped by centuries of maritime spice trade along the Malabar Coast, this dialect blends native Malayalam roots with subtle Arabic, Portuguese, and Persian loanwords—especially in greetings, commerce, and food.',
+    culturalContext:
+        'Malabar culture is celebrated for generous tea-shop conversations, Mappila folk songs (Mappilappattu), and iconic coastal cuisine such as Malabar biryani and pathiri served during communal feasts.',
+    culturalHighlights: ['Tea-Shop Culture', 'Mappila Songs', 'Coastal Cuisine'],
     pronunciationNotes: [
       'Sentences flow with a sing-song melodic contour rather than heavy syllable stress.',
       'Soft "dh" and "l" sounds are favored in rapid informal speech.',
@@ -278,6 +287,9 @@ const List<DialectRegion> dialectRegions = [
         'A lively southern variety of Urdu blending Persian, Marathi, Telugu, and Kannada idioms with unmistakable charm.',
     history:
         'Dakhni emerged in the medieval Deccan sultanates and flourished in Hyderabad, Bijapur, and Golconda. It became one of the earliest literary varieties of Hindustani before absorbing everyday rhythms from Telugu, Marathi, and Kannada.',
+    culturalContext:
+        'Famous for effortless humor and laid-back warmth, Dakhni anchors social life in Irani cafés, bazaar banter, and Hyderabadi poetry gatherings. Its expressive phrasing turns even quick errands into memorable stories.',
+    culturalHighlights: ['Irani Cafés', 'Humor & Banter', 'Deccan Poetry'],
     pronunciationNotes: [
       'Retroflex consonants are crisp and direct, especially in emphatic words like "nakko".',
       'Many final vowel sounds are kept short and punchy compared to northern Urdu.',
@@ -362,6 +374,9 @@ const List<DialectRegion> dialectRegions = [
         'A widely spoken Indo-Aryan language and regional variety famed for its folk songs, humor, and direct warmth.',
     history:
         'Spoken across the fertile Bhojpur region of eastern Uttar Pradesh and western Bihar, Bhojpuri preserves a deep oral tradition of folk ballads, seasonal songs, and storytelling that also traveled globally with the 19th-century diaspora.',
+    culturalContext:
+        'Bhojpuri pulses through harvest songs, wedding celebrations, Chhath Puja traditions, and vibrant street theater. Its direct warmth reflects strong community bonds across village squares and global diaspora hubs.',
+    culturalHighlights: ['Folk Ballads', 'Chhath Puja', 'Diaspora Heritage'],
     pronunciationNotes: [
       'Long "aa" sounds at the end of verbs ("baa", "jaa") are open and resonant.',
       'The syllable "ba" often replaces standard Hindi "hai" with a crisp stop.',
@@ -446,6 +461,9 @@ const List<DialectRegion> dialectRegions = [
         'A richly poetic Germanic variety spoken across Scotland with distinctive vocabulary, crisp rhythm, and playful idioms.',
     history:
         'Descended from Early Northern Middle English brought to Scotland in the medieval period, Scots developed independently in royal courts, law, and literature—immortalized by poets like Robert Burns—before branching into distinct regional accents.',
+    culturalContext:
+        'Scots remains central to Scottish identity through Burns Night suppers, ceilidh music, seaside town humor, and cozy storytelling on rainy evenings. Its vocabulary excels at capturing weather, warmth, and wit.',
+    culturalHighlights: ['Robert Burns', 'Ceilidh Music', 'Storytelling'],
     pronunciationNotes: [
       'The "ch" in words like "dreich" is a soft back-throat fricative (like German "Bach").',
       'Initial "wh" in "whit" is often breathed clearly as "hw".',
