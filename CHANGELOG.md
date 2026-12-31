@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6ec1356] - 2026-12-31 12:48:10 IST
+
+- **Progression**: `4fc4cca` --> `7d8ab42` --> `6ec1356`
+- **Old Commit Hash**: `4fc4cca`
+- **New Commit Hash**: `6ec1356`
+- **Timestamp (IST)**: `2026-12-31 12:48:10 IST`
+- **Commit Message**: `feat(pronunciation): add simple text symbol pronunciation guides`
+
+### Progression Summary
+Added `PronunciationSymbolLegend` and `formatSimpleStress()` in `Source-Code/lib/widgets/pronunciation_symbol_legend.dart`.
+Documented beginner-friendly text symbols (`CAPS` for stressed beats, `aa/ee/oo` for long vowels, `-` for syllable breaks, `kh` for soft throat sound, `zh/lh` for curled-tongue sound).
+Embedded the **Simple Symbol Key** inside `DialectDetailScreen` and formatted sample word pronunciations using bracketed stress-symbol notation (e.g., `[ EN-nan-ga ]`).
+Updated `widget_test.dart` to verify the Simple Symbol Key renders, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 3,871 bytes during this session.
+The latest line records `prompt 19. add pronunciation guides using simple text symbols. push and commit this into my github repositary.`, directly matching commit `6ec1356`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [4fc4cca] - 2026-12-31 12:46:42 IST
 
 - **Progression**: `dc386fb` --> `b27a67b` --> `4fc4cca`
