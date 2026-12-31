@@ -360,6 +360,7 @@ class DialectDetailScreen extends StatelessWidget {
                               onPressed: () => audio.toggle(
                                 '${region.id}-${item.word}',
                                 text: item.word,
+                                dialectName: region.name,
                               ),
                             ),
                           ],
@@ -398,8 +399,11 @@ class DialectDetailScreen extends StatelessWidget {
                   isSaved: bookmarks.isSaved(phrase.id),
                   onToggleSave: () => bookmarks.toggle(phrase.id),
                   isPlaying: audio.isPlaying(phrase.id),
-                  onToggleAudio: () =>
-                      audio.toggle(phrase.id, text: phrase.example),
+                  onToggleAudio: () => audio.toggle(
+                    phrase.id,
+                    text: '${phrase.expression}. ${phrase.example}',
+                    dialectName: phrase.dialectName,
+                  ),
                   showDialectBadge: false,
                 ),
             ],

@@ -259,6 +259,7 @@ class _SubmitWordScreenState extends State<SubmitWordScreen> {
                                 onPressed: () => widget.audio.toggle(
                                   'word-sub-$i',
                                   text: items[i].word,
+                                  dialectName: items[i].dialectName,
                                 ),
                               ),
                             ],

@@ -181,4 +181,21 @@ void main() {
 
     expect(find.byType(DialoraLogo), findsOneWidget);
   });
+
+  testWidgets('Audio play button toggles play and stop on Learn Today',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    final listenButton = find.text('Listen').first;
+    expect(listenButton, findsOneWidget);
+
+    await tester.tap(listenButton);
+    await tester.pump();
+    expect(find.text('Playing...'), findsOneWidget);
+
+    await tester.tap(find.text('Playing...').first);
+    await tester.pump();
+    expect(find.text('Listen'), findsOneWidget);
+  });
 }

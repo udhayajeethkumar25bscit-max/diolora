@@ -167,8 +167,11 @@ class SavedScreen extends StatelessWidget {
                     isSaved: true,
                     onToggleSave: () => bookmarks.toggle(phrase.id),
                     isPlaying: audio.isPlaying(phrase.id),
-                    onToggleAudio: () =>
-                        audio.toggle(phrase.id, text: phrase.example),
+                    onToggleAudio: () => audio.toggle(
+                      phrase.id,
+                      text: '${phrase.expression}. ${phrase.example}',
+                      dialectName: phrase.dialectName,
+                    ),
                   ),
               ],
             ],

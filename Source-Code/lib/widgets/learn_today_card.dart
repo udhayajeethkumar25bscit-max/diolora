@@ -98,7 +98,11 @@ class LearnTodayCard extends StatelessWidget {
                 ),
                 AudioPlayButton(
                   isPlaying: isPlaying,
-                  onPressed: () => audio.toggle(audioKey, text: phrase.example),
+                  onPressed: () => audio.toggle(
+                    audioKey,
+                    text: '${phrase.expression}. ${phrase.example}',
+                    dialectName: region.name,
+                  ),
                 ),
               ],
             ),

@@ -112,8 +112,11 @@ class _PhrasesScreenState extends State<PhrasesScreen> {
                     isSaved: widget.bookmarks.isSaved(phrase.id),
                     onToggleSave: () => widget.bookmarks.toggle(phrase.id),
                     isPlaying: widget.audio.isPlaying(phrase.id),
-                    onToggleAudio: () =>
-                        widget.audio.toggle(phrase.id, text: phrase.example),
+                    onToggleAudio: () => widget.audio.toggle(
+                      phrase.id,
+                      text: '${phrase.expression}. ${phrase.example}',
+                      dialectName: phrase.dialectName,
+                    ),
                   ),
             ],
           );

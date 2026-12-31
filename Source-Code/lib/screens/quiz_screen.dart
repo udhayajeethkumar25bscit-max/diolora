@@ -272,6 +272,7 @@ class _QuizScreenState extends State<QuizScreen> {
                             onPressed: () => widget.audio.toggle(
                               audioKey,
                               text: question.word.word,
+                              dialectName: question.dialectName,
                             ),
                           ),
                         ],
