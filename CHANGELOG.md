@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [91dc0de] - 2026-12-31 12:17:21 IST
+
+- **Progression**: `ee007c7` --> `ac3ffe2` --> `91dc0de`
+- **Old Commit Hash**: `ee007c7`
+- **New Commit Hash**: `91dc0de`
+- **Timestamp (IST)**: `2026-12-31 12:17:21 IST`
+- **Commit Message**: `feat(home): add home page with dialect search bar`
+
+### Progression Summary
+Added a dedicated `HomeScreen` (`Source-Code/lib/screens/home_screen.dart`) as the landing tab in Dialora.
+Included a prominent dialect search bar with instant filtering by name, region, language, or phrase, plus a clear button and empty-result state.
+Added overview stat cards (dialects, phrases, saved count), a Spotlight Dialect card, and quick-browse chips that open `DialectDetailScreen`.
+Updated `app.dart` to use a 4-tab bottom navigation bar (`Home`, `Explore`, `Phrases`, `Saved`), updated `widget_test.dart`, and verified zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` (536 bytes) remains the latest log file on disk.
+Line 2 explicitly records typing `prompt 2. add a home page with a search bar for dialects . push and commit this into my repositary.`, directly matching commit `91dc0de`.
+No newer log file was generated between Prompt 1 and Prompt 2, and all `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [ee007c7] - 2026-12-31 12:13:30 IST
 
 - **Progression**: `a95a8d8` --> `ee007c7`
