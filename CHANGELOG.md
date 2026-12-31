@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [db0d458] - 2026-12-31 12:26:42 IST
+
+- **Progression**: `7f3f788` --> `0970075` --> `db0d458`
+- **Old Commit Hash**: `7f3f788`
+- **New Commit Hash**: `db0d458`
+- **Timestamp (IST)**: `2026-12-31 12:26:42 IST`
+- **Commit Message**: `feat(vocabulary): add sample words and meanings for each dialect`
+
+### Progression Summary
+Added the `DialectWord` model (`word`, `pronunciation`, `meaning`, `partOfSpeech`) and a `sampleWords` list to `DialectRegion` in `dialect_models.dart`.
+Populated 4 sample words with phonetic pronunciations, parts of speech, and clear meanings for each of the six dialects (24 words total) in `dialect_data.dart`.
+Added a **Sample Words & Meanings** card section on `DialectDetailScreen` (`Source-Code/lib/screens/dialect_detail_screen.dart`) above Common Phrases.
+Updated `widget_test.dart` to verify the new section renders cleanly, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 1,267 bytes during this session.
+Line 5 records typing `prompt 6. add sample words and their meaning for each dialect. push and commit this into my github repositary`, directly matching commit `db0d458`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [7f3f788] - 2026-12-31 12:24:41 IST
 
 - **Progression**: `83920c5` --> `abae5e4` --> `7f3f788`
