@@ -41,8 +41,26 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Dialect Archive'), findsOneWidget);
+    expect(find.text('Region'), findsOneWidget);
+    expect(find.text('State'), findsOneWidget);
+    expect(find.text('Language'), findsOneWidget);
     expect(find.text('Kongu Tamil'), findsOneWidget);
     expect(find.text('Coimbatore & Erode, India'), findsOneWidget);
     expect(find.text('Tamil'), findsWidgets);
+  });
+
+  testWidgets('Archive filters dialects by state', (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Archive'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Kerala'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 dialect shown'), findsOneWidget);
+    expect(find.text('Malabar Malayalam'), findsOneWidget);
+    expect(find.text('Kongu Tamil'), findsNothing);
   });
 }

@@ -1,19 +1,81 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/dialect_data.dart';
+import '../models/dialect_models.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/dialect_archive_card.dart';
 import 'dialect_detail_screen.dart';
 
-class DialectArchiveScreen extends StatelessWidget {
+class DialectArchiveScreen extends StatefulWidget {
   const DialectArchiveScreen({super.key, required this.bookmarks});
 
   final BookmarkService bookmarks;
 
   @override
+  State<DialectArchiveScreen> createState() => _DialectArchiveScreenState();
+}
+
+class _DialectArchiveScreenState extends State<DialectArchiveScreen> {
+  String _selectedRegion = 'All';
+  String _selectedState = 'All';
+  String _selectedLanguage = 'All';
+
+  List<String> get _regions => [
+        'All',
+        ...dialectRegions.map((r) => r.macroRegion).toSet().toList()..sort(),
+      ];
+
+  List<String> get _states => [
+        'All',
+        ...dialectRegions.map((r) => r.state).toSet().toList()..sort(),
+      ];
+
+  List<String> get _languages => [
+        'All',
+        ...dialectRegions.map((r) => r.language).toSet().toList()..sort(),
+      ];
+
+  bool get _hasActiveFilters =>
+      _selectedRegion != 'All' ||
+      _selectedState != 'All' ||
+      _selectedLanguage != 'All';
+
+  List<DialectRegion> get _filteredDialects {
+    return dialectRegions.where((region) {
+      final matchesRegion =
+          _selectedRegion == 'All' || region.macroRegion == _selectedRegion;
+      final matchesState =
+          _selectedState == 'All' || region.state == _selectedState;
+      final matchesLanguage =
+          _selectedLanguage == 'All' || region.language == _selectedLanguage;
+      return matchesRegion && matchesState && matchesLanguage;
+    }).toList(growable: false);
+  }
+
+  void _clearFilters() {
+    setState(() {
+      _selectedRegion = 'All';
+      _selectedState = 'All';
+      _selectedLanguage = 'All';
+    });
+  }
+
+  void _openDialect(DialectRegion region) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DialectDetailScreen(
+          region: region,
+          bookmarks: widget.bookmarks,
+        ),
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final filtered = _filteredDialects;
 
     return Scaffold(
       appBar: AppBar(
@@ -21,6 +83,13 @@ class DialectArchiveScreen extends StatelessWidget {
           'Dialect Archive',
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
+        actions: [
+          if (_hasActiveFilters)
+            TextButton(
+              onPressed: _clearFilters,
+              child: const Text('Clear'),
+            ),
+        ],
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -36,57 +105,112 @@ class DialectArchiveScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Browse curated regional dialects with name, region, and language.',
+                        'Filter dialects by region, state, and language.',
                         style: textTheme.bodyMedium?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
+                      const SizedBox(height: 14),
+                      _FilterRow(
+                        label: 'Region',
+                        options: _regions,
+                        selected: _selectedRegion,
+                        onSelected: (value) =>
+                            setState(() => _selectedRegion = value),
+                      ),
+                      const SizedBox(height: 8),
+                      _FilterRow(
+                        label: 'State',
+                        options: _states,
+                        selected: _selectedState,
+                        onSelected: (value) =>
+                            setState(() => _selectedState = value),
+                      ),
+                      const SizedBox(height: 8),
+                      _FilterRow(
+                        label: 'Language',
+                        options: _languages,
+                        selected: _selectedLanguage,
+                        onSelected: (value) =>
+                            setState(() => _selectedLanguage = value),
+                      ),
                       const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                      Row(
                         children: [
-                          Chip(
-                            avatar: const Icon(Icons.archive_outlined, size: 16),
-                            label: Text('${dialectRegions.length} dialects'),
-                            visualDensity: VisualDensity.compact,
-                          ),
-                          Chip(
-                            avatar:
-                                const Icon(Icons.translate_outlined, size: 16),
-                            label: Text(
-                              '${dialectRegions.map((r) => r.language).toSet().length} languages',
+                          Text(
+                            '${filtered.length} ${filtered.length == 1 ? 'dialect' : 'dialects'} shown',
+                            style: textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
                             ),
-                            visualDensity: VisualDensity.compact,
                           ),
+                          if (_hasActiveFilters) ...[
+                            const Spacer(),
+                            TextButton.icon(
+                              onPressed: _clearFilters,
+                              icon: const Icon(Icons.filter_alt_off_outlined,
+                                  size: 16),
+                              label: const Text('Reset filters'),
+                            ),
+                          ],
                         ],
                       ),
                     ],
                   ),
                 ),
               ),
-              if (useList)
+              if (filtered.isEmpty)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
+                  sliver: SliverToBoxAdapter(
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(28),
+                        child: Column(
+                          children: [
+                            Icon(
+                              Icons.filter_list_off_outlined,
+                              size: 44,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              'No dialects match these filters',
+                              style: textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Try loosening your region, state, or language selection.',
+                              textAlign: TextAlign.center,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                            FilledButton.tonal(
+                              onPressed: _clearFilters,
+                              child: const Text('Clear all filters'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              else if (useList)
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                   sliver: SliverList.separated(
-                    itemCount: dialectRegions.length,
+                    itemCount: filtered.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
-                      final region = dialectRegions[index];
+                      final region = filtered[index];
                       return SizedBox(
                         height: 220,
                         child: DialectArchiveCard(
                           region: region,
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => DialectDetailScreen(
-                                  region: region,
-                                  bookmarks: bookmarks,
-                                ),
-                              ),
-                            );
-                          },
+                          onTap: () => _openDialect(region),
                         ),
                       );
                     },
@@ -104,22 +228,13 @@ class DialectArchiveScreen extends StatelessWidget {
                     ),
                     delegate: SliverChildBuilderDelegate(
                       (context, index) {
-                        final region = dialectRegions[index];
+                        final region = filtered[index];
                         return DialectArchiveCard(
                           region: region,
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => DialectDetailScreen(
-                                  region: region,
-                                  bookmarks: bookmarks,
-                                ),
-                              ),
-                            );
-                          },
+                          onTap: () => _openDialect(region),
                         );
                       },
-                      childCount: dialectRegions.length,
+                      childCount: filtered.length,
                     ),
                   ),
                 ),
@@ -127,6 +242,60 @@ class DialectArchiveScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _FilterRow extends StatelessWidget {
+  const _FilterRow({
+    required this.label,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String label;
+  final List<String> options;
+  final String selected;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Row(
+      children: [
+        SizedBox(
+          width: 68,
+          child: Text(
+            label,
+            style: textTheme.labelMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        Expanded(
+          child: SizedBox(
+            height: 36,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: options.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (context, index) {
+                final option = options[index];
+                return FilterChip(
+                  label: Text(option),
+                  visualDensity: VisualDensity.compact,
+                  selected: selected == option,
+                  onSelected: (_) => onSelected(option),
+                );
+              },
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

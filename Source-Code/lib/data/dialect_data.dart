@@ -16,6 +16,8 @@ const List<DialectRegion> dialectRegions = [
     name: 'Kongu Tamil',
     language: 'Tamil',
     region: 'Coimbatore & Erode, India',
+    macroRegion: 'South India',
+    state: 'Tamil Nadu',
     speakers: '~10M speakers',
     description:
         'Known for its polite, warm tone and distinctive respectful suffixes like "ng" in everyday speech across western Tamil Nadu.',
@@ -62,6 +64,8 @@ const List<DialectRegion> dialectRegions = [
     name: 'Madurai Tamil',
     language: 'Tamil',
     region: 'Madurai & Southern Tamil Nadu',
+    macroRegion: 'South India',
+    state: 'Tamil Nadu',
     speakers: '~8M speakers',
     description:
         'Vibrant, expressive, and affectionate dialect celebrated in Tamil cinema and literature for its bold rhythm and hospitality.',
@@ -108,6 +112,8 @@ const List<DialectRegion> dialectRegions = [
     name: 'Malabar Malayalam',
     language: 'Malayalam',
     region: 'Kozhikode & Kannur, India',
+    macroRegion: 'South India',
+    state: 'Kerala',
     speakers: '~7M speakers',
     description:
         'A melodic coastal dialect of northern Kerala with distinct cadence, warmth, and rich culinary vocabulary.',
@@ -154,6 +160,8 @@ const List<DialectRegion> dialectRegions = [
     name: 'Dakhni',
     language: 'Urdu / Hindi',
     region: 'Hyderabad & Deccan Plateau',
+    macroRegion: 'Deccan',
+    state: 'Telangana',
     speakers: '~15M speakers',
     description:
         'A lively southern variety of Urdu blending Persian, Marathi, Telugu, and Kannada idioms with unmistakable charm.',
@@ -200,6 +208,8 @@ const List<DialectRegion> dialectRegions = [
     name: 'Bhojpuri',
     language: 'Bhojpuri',
     region: 'Eastern UP & Bihar, India',
+    macroRegion: 'North India',
+    state: 'Bihar & UP',
     speakers: '~51M speakers',
     description:
         'A widely spoken Indo-Aryan language and regional variety famed for its folk songs, humor, and direct warmth.',
@@ -246,6 +256,8 @@ const List<DialectRegion> dialectRegions = [
     name: 'Scots',
     language: 'English / Scots',
     region: 'Scotland, UK',
+    macroRegion: 'United Kingdom',
+    state: 'Scotland',
     speakers: '~1.5M speakers',
     description:
         'A richly poetic Germanic variety spoken across Scotland with distinctive vocabulary, crisp rhythm, and playful idioms.',

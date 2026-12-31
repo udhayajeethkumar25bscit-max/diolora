@@ -30,6 +30,8 @@ class DialectRegion {
     required this.name,
     required this.language,
     required this.region,
+    required this.macroRegion,
+    required this.state,
     required this.speakers,
     required this.description,
     required this.highlightWord,
@@ -41,6 +43,8 @@ class DialectRegion {
   final String name;
   final String language;
   final String region;
+  final String macroRegion;
+  final String state;
   final String speakers;
   final String description;
   final String highlightWord;
