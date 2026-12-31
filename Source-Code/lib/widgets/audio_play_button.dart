@@ -17,39 +17,48 @@ class AudioPlayButton extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     if (compact) {
-      return IconButton.filledTonal(
-        tooltip: isPlaying ? 'Stop audio' : 'Play audio',
+      return Semantics(
+        button: true,
+        label: isPlaying ? 'Stop example audio' : 'Play example audio',
+        child: IconButton.filledTonal(
+          tooltip: isPlaying ? 'Stop audio' : 'Play audio',
+          onPressed: onPressed,
+          style: IconButton.styleFrom(
+            backgroundColor: isPlaying
+                ? scheme.primaryContainer
+                : scheme.surfaceContainerHigh,
+            foregroundColor:
+                isPlaying ? scheme.onPrimaryContainer : scheme.primary,
+            minimumSize: const Size(40, 40),
+            padding: EdgeInsets.zero,
+          ),
+          icon: Icon(
+            isPlaying ? Icons.stop_rounded : Icons.volume_up_rounded,
+            size: 18,
+          ),
+        ),
+      );
+    }
+
+    return Semantics(
+      button: true,
+      label: isPlaying ? 'Stop example audio' : 'Listen to example audio',
+      child: FilledButton.tonalIcon(
         onPressed: onPressed,
-        style: IconButton.styleFrom(
+        style: FilledButton.styleFrom(
           backgroundColor:
               isPlaying ? scheme.primaryContainer : scheme.surfaceContainerHigh,
           foregroundColor:
               isPlaying ? scheme.onPrimaryContainer : scheme.primary,
-          minimumSize: const Size(36, 36),
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          visualDensity: VisualDensity.compact,
         ),
         icon: Icon(
           isPlaying ? Icons.stop_rounded : Icons.volume_up_rounded,
           size: 18,
         ),
-      );
-    }
-
-    return FilledButton.tonalIcon(
-      onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        backgroundColor:
-            isPlaying ? scheme.primaryContainer : scheme.surfaceContainerHigh,
-        foregroundColor:
-            isPlaying ? scheme.onPrimaryContainer : scheme.primary,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        visualDensity: VisualDensity.compact,
+        label: Text(isPlaying ? 'Playing...' : 'Listen'),
       ),
-      icon: Icon(
-        isPlaying ? Icons.stop_rounded : Icons.volume_up_rounded,
-        size: 18,
-      ),
-      label: Text(isPlaying ? 'Playing...' : 'Listen'),
     );
   }
 }

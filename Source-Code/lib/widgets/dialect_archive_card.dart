@@ -21,11 +21,15 @@ class DialectArchiveCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
+    return Semantics(
+      button: true,
+      label:
+          '${region.name}, ${region.language} dialect in ${region.region}, ${region.phrases.length} phrases',
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,6 +158,7 @@ class DialectArchiveCard extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

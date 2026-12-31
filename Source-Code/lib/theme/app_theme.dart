@@ -80,6 +80,14 @@ abstract final class AppTheme {
 
     return base.copyWith(
       textTheme: _buildTextTheme(base.textTheme, _warmInk),
+      focusColor: terracotta.withValues(alpha: 0.16),
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      inputDecorationTheme: InputDecorationTheme(
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: terracotta, width: 2),
+        ),
+      ),
       appBarTheme: const AppBarTheme(
         centerTitle: false,
         backgroundColor: _parchmentBg,
@@ -136,6 +144,14 @@ abstract final class AppTheme {
 
     return base.copyWith(
       textTheme: _buildTextTheme(base.textTheme, _linenInk),
+      focusColor: saffron.withValues(alpha: 0.24),
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      inputDecorationTheme: InputDecorationTheme(
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: saffron, width: 2),
+        ),
+      ),
       appBarTheme: const AppBarTheme(
         centerTitle: false,
         backgroundColor: _espressoBg,

@@ -1,4 +1,5 @@
 import 'package:dialora/app.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -159,5 +160,17 @@ void main() {
 
     expect(find.text('Feedback & Report'), findsOneWidget);
     expect(find.text('Submit Feedback'), findsOneWidget);
+  });
+
+  testWidgets('Keyboard shortcuts switch tabs cleanly', (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dialect Archive'), findsOneWidget);
   });
 }
