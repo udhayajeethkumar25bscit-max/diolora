@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0abc179] - 2026-12-31 12:49:57 IST
+
+- **Progression**: `6ec1356` --> `b4ae7f9` --> `0abc179`
+- **Old Commit Hash**: `6ec1356`
+- **New Commit Hash**: `0abc179`
+- **Timestamp (IST)**: `2026-12-31 12:49:57 IST`
+- **Commit Message**: `feat(responsive): add adaptive mobile and desktop navigation layout`
+
+### Progression Summary
+Added `ResponsiveContainer` (`Source-Code/lib/widgets/responsive_container.dart`) to constrain and center content cleanly on wide desktop screens.
+Updated `DialoraApp` (`Source-Code/lib/app.dart`) with a `LayoutBuilder` switching between a bottom `NavigationBar` on mobile (`< 720px`) and a side `NavigationRail` on desktop (`>= 720px`, extended with Dialora branding at `>= 1100px`).
+Wrapped desktop content in `ResponsiveContainer(maxWidth: 1080)` alongside a vertical divider so all screens stay balanced across phone, tablet, and desktop viewports.
+Added a desktop viewport widget test in `widget_test.dart`, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 4,019 bytes during this session.
+The latest line records `prompt 20. create a responsive design for mobile and desktop. push and commit this into my github repositary`, directly matching commit `0abc179`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [6ec1356] - 2026-12-31 12:48:10 IST
 
 - **Progression**: `4fc4cca` --> `7d8ab42` --> `6ec1356`
