@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d464ac3] - 2026-12-31 14:34:15 IST
+
+- **Progression**: `6dab992` --> `81f6c04` --> `d464ac3`
+- **Old Commit Hash**: `6dab992`
+- **New Commit Hash**: `d464ac3`
+- **Timestamp (IST)**: `2026-12-31 14:34:15 IST`
+- **Commit Message**: `chore(review): fix app metadata and add Android TTS service query`
+
+### Progression Summary
+Reviewed the entire `Source-Code/` project and caught leftover `rainwater_calculator` branding in web and Android manifests.
+Updated `web/index.html` and `web/manifest.json` with the **Dialora** name, description, parchment background (`#FAF3EA`), and terracotta theme color (`#B84A27`).
+Updated `android/app/src/main/AndroidManifest.xml` to set `android:label="Dialora"` and added the `android.intent.action.TTS_SERVICE` query intent required by `flutter_tts` on Android 11+.
+Verified zero static analysis issues across `lib/` and `test/` with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__14-26-15.log` (784 bytes) is the newest log file for this session.
+It records typing `prompt 28. review the entire dialora project, fix any remaining errors, verify all features work correctly and commit and push the changes to my github repositary`, matching commit `d464ac3`.
+It also shows drafting Prompt 29 for a professional `README.md`. All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [6dab992] - 2026-12-31 13:22:58 IST
 
 - **Progression**: `c05cddf` --> `59d50a6` --> `6dab992`
