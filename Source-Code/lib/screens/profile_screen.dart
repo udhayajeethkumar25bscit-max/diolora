@@ -1,0 +1,256 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models/achievement_models.dart';
+import '../services/audio_playback_service.dart';
+import '../services/bookmark_service.dart';
+import 'contribute_screen.dart';
+import 'dashboard_screen.dart';
+import 'submit_word_screen.dart';
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({
+    super.key,
+    required this.bookmarks,
+    required this.audio,
+    required this.isDarkMode,
+    required this.onToggleTheme,
+  });
+
+  final BookmarkService bookmarks;
+  final AudioPlaybackService audio;
+  final bool isDarkMode;
+  final VoidCallback onToggleTheme;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Profile',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
+        actions: [
+          IconButton(
+            tooltip: isDarkMode ? 'Light mode' : 'Dark mode',
+            onPressed: onToggleTheme,
+            icon: Icon(
+              isDarkMode
+                  ? Icons.light_mode_outlined
+                  : Icons.dark_mode_outlined,
+            ),
+          ),
+        ],
+      ),
+      body: ListenableBuilder(
+        listenable: bookmarks,
+        builder: (context, _) {
+          final achievements = buildAchievements(bookmarks);
+          final unlocked = achievements.where((a) => a.unlocked).length;
+
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 28,
+                        backgroundColor: scheme.primaryContainer,
+                        foregroundColor: scheme.onPrimaryContainer,
+                        child: const Icon(Icons.person_outline, size: 30),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Dialora Explorer',
+                              style: textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '$unlocked/${achievements.length} achievements • ${bookmarks.completedActivityCount} activities done',
+                              style: textTheme.bodySmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: _ProfileStat(
+                      label: 'Favorites',
+                      value: '${bookmarks.favoriteDialectCount}',
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _ProfileStat(
+                      label: 'Phrases',
+                      value: '${bookmarks.count}',
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _ProfileStat(
+                      label: 'Contributed',
+                      value:
+                          '${bookmarks.contributionCount + bookmarks.wordContributionCount}',
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'Your Workspace',
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => LearningDashboardScreen(
+                          bookmarks: bookmarks,
+                          audio: audio,
+                        ),
+                      ),
+                    );
+                  },
+                  leading: const Icon(Icons.dashboard_outlined),
+                  title: const Text(
+                    'Learning Dashboard & Achievements',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: const Text('Track milestones and dialect progress'),
+                  trailing: const Icon(Icons.chevron_right),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ContributeDialectScreen(
+                          bookmarks: bookmarks,
+                        ),
+                      ),
+                    );
+                  },
+                  leading: const Icon(Icons.add_comment_outlined),
+                  title: const Text(
+                    'Contribute a Dialect',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle:
+                      const Text('Submit dialect info, history, and meaning'),
+                  trailing: const Icon(Icons.chevron_right),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SubmitWordScreen(
+                          bookmarks: bookmarks,
+                          audio: audio,
+                        ),
+                      ),
+                    );
+                  },
+                  leading: const Icon(Icons.mic_none_outlined),
+                  title: const Text(
+                    'Submit Word & Audio',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle:
+                      const Text('Share words, meanings, and audio clips'),
+                  trailing: const Icon(Icons.chevron_right),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Card(
+                child: SwitchListTile(
+                  secondary: Icon(
+                    isDarkMode
+                        ? Icons.dark_mode_outlined
+                        : Icons.light_mode_outlined,
+                  ),
+                  title: const Text(
+                    'Dark Mode',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text(
+                    isDarkMode ? 'Warm Espresso theme' : 'Warm Parchment theme',
+                  ),
+                  value: isDarkMode,
+                  onChanged: (_) => onToggleTheme(),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ProfileStat extends StatelessWidget {
+  const _ProfileStat({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: textTheme.labelSmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

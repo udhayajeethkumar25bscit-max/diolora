@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/archive_screen.dart';
-import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
-import 'screens/phrases_screen.dart';
+import 'screens/learn_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/saved_screen.dart';
 import 'services/audio_playback_service.dart';
 import 'services/bookmark_service.dart';
@@ -54,17 +54,17 @@ class _DialoraAppState extends State<DialoraApp> {
         audio: _audio,
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
-        onExploreTap: () => setState(() => _selectedIndex = 2),
+        onExploreTap: () => setState(() => _selectedIndex = 1),
       ),
-      ExploreScreen(
+      DialectArchiveScreen(bookmarks: _bookmarks, audio: _audio),
+      LearnScreen(bookmarks: _bookmarks, audio: _audio),
+      SavedScreen(bookmarks: _bookmarks, audio: _audio),
+      ProfileScreen(
         bookmarks: _bookmarks,
         audio: _audio,
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
       ),
-      DialectArchiveScreen(bookmarks: _bookmarks, audio: _audio),
-      PhrasesScreen(bookmarks: _bookmarks, audio: _audio),
-      SavedScreen(bookmarks: _bookmarks, audio: _audio),
     ];
 
     return MaterialApp(
@@ -128,19 +128,19 @@ class _DialoraAppState extends State<DialoraApp> {
                         label: Text('Explore'),
                       ),
                       NavigationRailDestination(
-                        icon: Icon(Icons.archive_outlined),
-                        selectedIcon: Icon(Icons.archive),
-                        label: Text('Archive'),
+                        icon: Icon(Icons.school_outlined),
+                        selectedIcon: Icon(Icons.school),
+                        label: Text('Learn'),
                       ),
                       NavigationRailDestination(
-                        icon: Icon(Icons.forum_outlined),
-                        selectedIcon: Icon(Icons.forum),
-                        label: Text('Phrases'),
+                        icon: Icon(Icons.favorite_outline),
+                        selectedIcon: Icon(Icons.favorite),
+                        label: Text('Favorite'),
                       ),
                       NavigationRailDestination(
-                        icon: Icon(Icons.bookmark_border),
-                        selectedIcon: Icon(Icons.bookmark),
-                        label: Text('Saved'),
+                        icon: Icon(Icons.person_outline),
+                        selectedIcon: Icon(Icons.person),
+                        label: Text('Profile'),
                       ),
                     ],
                   ),
@@ -174,19 +174,19 @@ class _DialoraAppState extends State<DialoraApp> {
                   label: 'Explore',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.archive_outlined),
-                  selectedIcon: Icon(Icons.archive),
-                  label: 'Archive',
+                  icon: Icon(Icons.school_outlined),
+                  selectedIcon: Icon(Icons.school),
+                  label: 'Learn',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.forum_outlined),
-                  selectedIcon: Icon(Icons.forum),
-                  label: 'Phrases',
+                  icon: Icon(Icons.favorite_outline),
+                  selectedIcon: Icon(Icons.favorite),
+                  label: 'Favorite',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.bookmark_border),
-                  selectedIcon: Icon(Icons.bookmark),
-                  label: 'Saved',
+                  icon: Icon(Icons.person_outline),
+                  selectedIcon: Icon(Icons.person),
+                  label: 'Profile',
                 ),
               ],
             ),
