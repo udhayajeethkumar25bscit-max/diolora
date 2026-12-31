@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/contribution_model.dart';
+import '../models/word_contribution_model.dart';
 
 class BookmarkService extends ChangeNotifier {
   BookmarkService();
@@ -12,11 +13,13 @@ class BookmarkService extends ChangeNotifier {
   static const _dialectsStorageKey = 'dialora_favorite_dialects';
   static const _activitiesStorageKey = 'dialora_completed_activities';
   static const _contributionsStorageKey = 'dialora_dialect_contributions';
+  static const _wordContributionsStorageKey = 'dialora_word_contributions';
 
   final Set<String> _savedIds = <String>{};
   final Set<String> _favoriteDialectIds = <String>{};
   final List<String> _completedActivities = <String>[];
   final List<DialectContribution> _contributions = <DialectContribution>[];
+  final List<WordContribution> _wordContributions = <WordContribution>[];
   SharedPreferences? _prefs;
 
   Set<String> get savedIds => Set.unmodifiable(_savedIds);
@@ -29,6 +32,9 @@ class BookmarkService extends ChangeNotifier {
   List<DialectContribution> get contributions =>
       List.unmodifiable(_contributions);
 
+  List<WordContribution> get wordContributions =>
+      List.unmodifiable(_wordContributions);
+
   int get count => _savedIds.length;
 
   int get favoriteDialectCount => _favoriteDialectIds.length;
@@ -36,6 +42,8 @@ class BookmarkService extends ChangeNotifier {
   int get completedActivityCount => _completedActivities.length;
 
   int get contributionCount => _contributions.length;
+
+  int get wordContributionCount => _wordContributions.length;
 
   bool isSaved(String phraseId) => _savedIds.contains(phraseId);
 
@@ -52,6 +60,8 @@ class BookmarkService extends ChangeNotifier {
         _prefs!.getStringList(_activitiesStorageKey) ?? const <String>[];
     final storedContributions =
         _prefs!.getStringList(_contributionsStorageKey) ?? const <String>[];
+    final storedWords =
+        _prefs!.getStringList(_wordContributionsStorageKey) ?? const <String>[];
     _savedIds
       ..clear()
       ..addAll(storedPhrases);
@@ -66,6 +76,15 @@ class BookmarkService extends ChangeNotifier {
       ..addAll(
         storedContributions.map(
           (raw) => DialectContribution.fromJson(
+            jsonDecode(raw) as Map<String, dynamic>,
+          ),
+        ),
+      );
+    _wordContributions
+      ..clear()
+      ..addAll(
+        storedWords.map(
+          (raw) => WordContribution.fromJson(
             jsonDecode(raw) as Map<String, dynamic>,
           ),
         ),
@@ -128,6 +147,29 @@ class BookmarkService extends ChangeNotifier {
     await _prefs!.setStringList(
       _contributionsStorageKey,
       _contributions
+          .map((item) => jsonEncode(item.toJson()))
+          .toList(growable: false),
+    );
+    await _prefs!.setStringList(
+      _activitiesStorageKey,
+      _completedActivities.toList(growable: false),
+    );
+  }
+
+  Future<void> addWordContribution(WordContribution contribution) async {
+    _wordContributions.insert(0, contribution);
+    _completedActivities.insert(
+      0,
+      'Submitted Word • ${contribution.word}',
+    );
+    if (_completedActivities.length > 20) {
+      _completedActivities.removeRange(20, _completedActivities.length);
+    }
+    notifyListeners();
+    _prefs ??= await SharedPreferences.getInstance();
+    await _prefs!.setStringList(
+      _wordContributionsStorageKey,
+      _wordContributions
           .map((item) => jsonEncode(item.toJson()))
           .toList(growable: false),
     );

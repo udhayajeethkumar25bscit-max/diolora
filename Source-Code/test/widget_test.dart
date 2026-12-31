@@ -194,4 +194,17 @@ void main() {
     expect(find.text('Contribute Dialect'), findsOneWidget);
     expect(find.text('Submit Dialect'), findsOneWidget);
   });
+
+  testWidgets('Submit Word & Audio form opens from Home screen',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Submit Word & Audio'), 200);
+    await tester.tap(find.text('Submit Word & Audio'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Word / Expression'), findsOneWidget);
+    expect(find.text('Audio File / Clip Reference'), findsOneWidget);
+  });
 }

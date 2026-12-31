@@ -10,6 +10,7 @@ import 'dashboard_screen.dart';
 import 'dialect_detail_screen.dart';
 import 'matching_game_screen.dart';
 import 'quiz_screen.dart';
+import 'submit_word_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -348,6 +349,35 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     subtitle: const Text(
                       'Submit local dialects, words, and meanings',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SubmitWordScreen(
+                            bookmarks: widget.bookmarks,
+                            audio: widget.audio,
+                          ),
+                        ),
+                      );
+                    },
+                    leading: CircleAvatar(
+                      backgroundColor: scheme.primaryContainer,
+                      foregroundColor: scheme.onPrimaryContainer,
+                      child: const Icon(Icons.mic_none_outlined),
+                    ),
+                    title: const Text(
+                      'Submit Word & Audio',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Share a dialect word, meaning, and audio clip',
                     ),
                     trailing: const Icon(Icons.chevron_right),
                   ),
