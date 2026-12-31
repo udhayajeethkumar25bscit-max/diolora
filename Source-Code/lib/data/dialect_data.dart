@@ -28,6 +28,32 @@ const List<DialectRegion> dialectRegions = [
       'Vowels tend to be rounded and unhurried, giving questions a warm, rising lilt.',
       'Retroflex consonants ("l", "zh") are articulated cleanly in everyday speech.',
     ],
+    sampleWords: [
+      DialectWord(
+        word: 'Ennanga',
+        pronunciation: 'en-nan-ga',
+        meaning: 'Respectful way of saying "what" or "excuse me"',
+        partOfSpeech: 'Greeting',
+      ),
+      DialectWord(
+        word: 'Thoothu',
+        pronunciation: 'thoo-thu',
+        meaning: 'Wait patiently for a moment',
+        partOfSpeech: 'Verb',
+      ),
+      DialectWord(
+        word: 'Arumbala',
+        pronunciation: 'a-rum-ba-la',
+        meaning: 'Very small or tiny quantity',
+        partOfSpeech: 'Adjective',
+      ),
+      DialectWord(
+        word: 'Nainaar',
+        pronunciation: 'nai-naar',
+        meaning: 'Affectionate term for grandfather or elder',
+        partOfSpeech: 'Noun',
+      ),
+    ],
     highlightWord: 'Ennanga',
     accentColor: Color(0xFFC25E3A),
     phrases: [
@@ -82,6 +108,32 @@ const List<DialectRegion> dialectRegions = [
       'Stress falls strongly on the opening syllable of affectionate forms of address.',
       'Short vowels in casual endings are often clipped for a brisk, conversational tempo.',
       'Interjections like "le" and "ppu" are spoken briskly with rising intonation.',
+    ],
+    sampleWords: [
+      DialectWord(
+        word: 'Vaangappu',
+        pronunciation: 'vaan-gap-pu',
+        meaning: 'Come right in (warm, welcoming invite)',
+        partOfSpeech: 'Greeting',
+      ),
+      DialectWord(
+        word: 'Maapla',
+        pronunciation: 'maap-la',
+        meaning: 'Close friend or buddy',
+        partOfSpeech: 'Noun',
+      ),
+      DialectWord(
+        word: 'Vegu',
+        pronunciation: 've-gu',
+        meaning: 'Quickly or right away',
+        partOfSpeech: 'Adverb',
+      ),
+      DialectWord(
+        word: 'Sema',
+        pronunciation: 'se-ma',
+        meaning: 'Awesome or impressive',
+        partOfSpeech: 'Adjective',
+      ),
     ],
     highlightWord: 'Vaangappu',
     accentColor: Color(0xFF9C4221),
@@ -138,6 +190,32 @@ const List<DialectRegion> dialectRegions = [
       'Soft "dh" and "l" sounds are favored in rapid informal speech.',
       'Question tags like "-alle" rise sharply at the end for friendly confirmation.',
     ],
+    sampleWords: [
+      DialectWord(
+        word: 'Inakkam',
+        pronunciation: 'i-nak-kam',
+        meaning: 'Warmth, friendliness, or closeness',
+        partOfSpeech: 'Noun',
+      ),
+      DialectWord(
+        word: 'Koothu',
+        pronunciation: 'koo-thu',
+        meaning: 'Fun, playful gathering, or mischief',
+        partOfSpeech: 'Noun',
+      ),
+      DialectWord(
+        word: 'Koppam',
+        pronunciation: 'kop-pam',
+        meaning: 'Anger or mild annoyance',
+        partOfSpeech: 'Noun',
+      ),
+      DialectWord(
+        word: 'Chakkaram',
+        pronunciation: 'chak-ka-ram',
+        meaning: 'Sweetness or affection (literally jaggery)',
+        partOfSpeech: 'Noun',
+      ),
+    ],
     highlightWord: 'Inakkam',
     accentColor: Color(0xFF2B6CB0),
     phrases: [
@@ -192,6 +270,32 @@ const List<DialectRegion> dialectRegions = [
       'Retroflex consonants are crisp and direct, especially in emphatic words like "nakko".',
       'Many final vowel sounds are kept short and punchy compared to northern Urdu.',
       'Conversational fillers like "miyan" and "haule" carry a relaxed, rhythmic drawl.',
+    ],
+    sampleWords: [
+      DialectWord(
+        word: 'Nakko',
+        pronunciation: 'nak-ko',
+        meaning: 'No / do not want / do not do that',
+        partOfSpeech: 'Expression',
+      ),
+      DialectWord(
+        word: 'Haule',
+        pronunciation: 'hau-le',
+        meaning: 'Slowly, gently, or take it easy',
+        partOfSpeech: 'Adverb',
+      ),
+      DialectWord(
+        word: 'Kiraak',
+        pronunciation: 'ki-raak',
+        meaning: 'Brilliant, awesome, or top-notch',
+        partOfSpeech: 'Adjective',
+      ),
+      DialectWord(
+        word: 'Bindaas',
+        pronunciation: 'bin-daas',
+        meaning: 'Carefree and confident',
+        partOfSpeech: 'Adjective',
+      ),
     ],
     highlightWord: 'Nakko',
     accentColor: Color(0xFF6B46C1),
@@ -248,6 +352,32 @@ const List<DialectRegion> dialectRegions = [
       'The syllable "ba" often replaces standard Hindi "hai" with a crisp stop.',
       'Questions naturally lift in pitch on the final syllable without changing word order.',
     ],
+    sampleWords: [
+      DialectWord(
+        word: 'Rauaa',
+        pronunciation: 'rau-aa',
+        meaning: 'Respectful form of "you"',
+        partOfSpeech: 'Pronoun',
+      ),
+      DialectWord(
+        word: 'Leka',
+        pronunciation: 'le-ka',
+        meaning: 'Child or young boy',
+        partOfSpeech: 'Noun',
+      ),
+      DialectWord(
+        word: 'Badhiya',
+        pronunciation: 'ba-dhi-yaa',
+        meaning: 'Very good, fine, or wonderful',
+        partOfSpeech: 'Adjective',
+      ),
+      DialectWord(
+        word: 'Chokha',
+        pronunciation: 'cho-kha',
+        meaning: 'Mash dish or something great',
+        partOfSpeech: 'Noun',
+      ),
+    ],
     highlightWord: 'Ka haal ba',
     accentColor: Color(0xFF2F855A),
     phrases: [
@@ -302,6 +432,32 @@ const List<DialectRegion> dialectRegions = [
       'The "ch" in words like "dreich" is a soft back-throat fricative (like German "Bach").',
       'Initial "wh" in "whit" is often breathed clearly as "hw".',
       'The "r" sound is lightly tapped or rolled across most traditional varieties.',
+    ],
+    sampleWords: [
+      DialectWord(
+        word: 'Bairn',
+        pronunciation: 'bayrn',
+        meaning: 'Child or young person',
+        partOfSpeech: 'Noun',
+      ),
+      DialectWord(
+        word: 'Dreich',
+        pronunciation: 'dreekh',
+        meaning: 'Gloomy, damp, and overcast weather',
+        partOfSpeech: 'Adjective',
+      ),
+      DialectWord(
+        word: 'Braw',
+        pronunciation: 'braw',
+        meaning: 'Fine, handsome, or wonderful',
+        partOfSpeech: 'Adjective',
+      ),
+      DialectWord(
+        word: 'Coorie',
+        pronunciation: 'koo-ree',
+        meaning: 'Snuggle up warmly for comfort',
+        partOfSpeech: 'Verb',
+      ),
     ],
     highlightWord: 'Bairn',
     accentColor: Color(0xFF2C7A7B),

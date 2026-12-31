@@ -77,5 +77,7 @@ void main() {
 
     expect(find.text('History & Origins'), findsOneWidget);
     expect(find.text('Pronunciation Guide'), findsOneWidget);
+    expect(find.text('Sample Words & Meanings (4)'), findsOneWidget);
+    expect(find.text('Ennanga'), findsOneWidget);
   });
 }

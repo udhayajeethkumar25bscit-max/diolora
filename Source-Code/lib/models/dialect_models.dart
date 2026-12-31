@@ -24,6 +24,20 @@ class DialectPhrase {
   final String category;
 }
 
+class DialectWord {
+  const DialectWord({
+    required this.word,
+    required this.pronunciation,
+    required this.meaning,
+    required this.partOfSpeech,
+  });
+
+  final String word;
+  final String pronunciation;
+  final String meaning;
+  final String partOfSpeech;
+}
+
 class DialectRegion {
   const DialectRegion({
     required this.id,
@@ -36,6 +50,7 @@ class DialectRegion {
     required this.description,
     required this.history,
     required this.pronunciationNotes,
+    required this.sampleWords,
     required this.highlightWord,
     required this.accentColor,
     required this.phrases,
@@ -51,6 +66,7 @@ class DialectRegion {
   final String description;
   final String history;
   final List<String> pronunciationNotes;
+  final List<DialectWord> sampleWords;
   final String highlightWord;
   final Color accentColor;
   final List<DialectPhrase> phrases;
