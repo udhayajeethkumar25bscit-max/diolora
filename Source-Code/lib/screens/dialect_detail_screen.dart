@@ -5,6 +5,7 @@ import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/audio_play_button.dart';
 import '../widgets/phrase_card.dart';
+import '../widgets/pronunciation_symbol_legend.dart';
 import '../widgets/region_map_widget.dart';
 
 class DialectDetailScreen extends StatelessWidget {
@@ -284,6 +285,10 @@ class DialectDetailScreen extends StatelessWidget {
                             ],
                           ),
                         ),
+                      const SizedBox(height: 8),
+                      PronunciationSymbolLegend(
+                        accentColor: region.accentColor,
+                      ),
                     ],
                   ),
                 ),
@@ -346,10 +351,11 @@ class DialectDetailScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '/${item.pronunciation}/',
+                          '[ ${formatSimpleStress(item.pronunciation)} ]',
                           style: textTheme.bodySmall?.copyWith(
                             color: scheme.primary,
-                            fontStyle: FontStyle.italic,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.3,
                           ),
                         ),
                         const SizedBox(height: 6),
