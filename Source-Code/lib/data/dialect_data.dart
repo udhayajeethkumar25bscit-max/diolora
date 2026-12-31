@@ -18,6 +18,9 @@ const List<DialectRegion> dialectRegions = [
     region: 'Coimbatore & Erode, India',
     macroRegion: 'South India',
     state: 'Tamil Nadu',
+    coordinates: '11.0168° N, 76.9558° E',
+    mapX: 0.62,
+    mapY: 0.74,
     speakers: '~10M speakers',
     description:
         'Known for its polite, warm tone and distinctive respectful suffixes like "ng" in everyday speech across western Tamil Nadu.',
@@ -99,6 +102,9 @@ const List<DialectRegion> dialectRegions = [
     region: 'Madurai & Southern Tamil Nadu',
     macroRegion: 'South India',
     state: 'Tamil Nadu',
+    coordinates: '9.9252° N, 78.1198° E',
+    mapX: 0.70,
+    mapY: 0.84,
     speakers: '~8M speakers',
     description:
         'Vibrant, expressive, and affectionate dialect celebrated in Tamil cinema and literature for its bold rhythm and hospitality.',
@@ -180,6 +186,9 @@ const List<DialectRegion> dialectRegions = [
     region: 'Kozhikode & Kannur, India',
     macroRegion: 'South India',
     state: 'Kerala',
+    coordinates: '11.2588° N, 75.7804° E',
+    mapX: 0.54,
+    mapY: 0.72,
     speakers: '~7M speakers',
     description:
         'A melodic coastal dialect of northern Kerala with distinct cadence, warmth, and rich culinary vocabulary.',
@@ -261,6 +270,9 @@ const List<DialectRegion> dialectRegions = [
     region: 'Hyderabad & Deccan Plateau',
     macroRegion: 'Deccan',
     state: 'Telangana',
+    coordinates: '17.3850° N, 78.4867° E',
+    mapX: 0.68,
+    mapY: 0.54,
     speakers: '~15M speakers',
     description:
         'A lively southern variety of Urdu blending Persian, Marathi, Telugu, and Kannada idioms with unmistakable charm.',
@@ -342,6 +354,9 @@ const List<DialectRegion> dialectRegions = [
     region: 'Eastern UP & Bihar, India',
     macroRegion: 'North India',
     state: 'Bihar & UP',
+    coordinates: '25.5941° N, 85.1376° E',
+    mapX: 0.82,
+    mapY: 0.34,
     speakers: '~51M speakers',
     description:
         'A widely spoken Indo-Aryan language and regional variety famed for its folk songs, humor, and direct warmth.',
@@ -423,6 +438,9 @@ const List<DialectRegion> dialectRegions = [
     region: 'Scotland, UK',
     macroRegion: 'United Kingdom',
     state: 'Scotland',
+    coordinates: '55.9533° N, 3.1883° W',
+    mapX: 0.22,
+    mapY: 0.20,
     speakers: '~1.5M speakers',
     description:
         'A richly poetic Germanic variety spoken across Scotland with distinctive vocabulary, crisp rhythm, and playful idioms.',

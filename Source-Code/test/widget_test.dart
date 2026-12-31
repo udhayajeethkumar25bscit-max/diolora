@@ -207,4 +207,16 @@ void main() {
     expect(find.text('Word / Expression'), findsOneWidget);
     expect(find.text('Audio File / Clip Reference'), findsOneWidget);
   });
+
+  testWidgets('Dialect Region Maps opens from Home screen', (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Dialect Region Maps'), 200);
+    await tester.tap(find.text('Dialect Region Maps'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('11.0168° N, 76.9558° E'), findsOneWidget);
+    expect(find.text('Explore Kongu Tamil'), findsOneWidget);
+  });
 }

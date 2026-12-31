@@ -10,6 +10,7 @@ import 'dashboard_screen.dart';
 import 'dialect_detail_screen.dart';
 import 'matching_game_screen.dart';
 import 'quiz_screen.dart';
+import 'region_map_screen.dart';
 import 'submit_word_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -378,6 +379,35 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     subtitle: const Text(
                       'Share a dialect word, meaning, and audio clip',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => RegionMapScreen(
+                            bookmarks: widget.bookmarks,
+                            audio: widget.audio,
+                          ),
+                        ),
+                      );
+                    },
+                    leading: CircleAvatar(
+                      backgroundColor: scheme.secondaryContainer,
+                      foregroundColor: scheme.onSecondaryContainer,
+                      child: const Icon(Icons.map_outlined),
+                    ),
+                    title: const Text(
+                      'Dialect Region Maps',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Locate dialect areas and coordinates on the map',
                     ),
                     trailing: const Icon(Icons.chevron_right),
                   ),

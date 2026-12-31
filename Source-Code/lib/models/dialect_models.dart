@@ -46,6 +46,9 @@ class DialectRegion {
     required this.region,
     required this.macroRegion,
     required this.state,
+    required this.coordinates,
+    required this.mapX,
+    required this.mapY,
     required this.speakers,
     required this.description,
     required this.history,
@@ -62,6 +65,9 @@ class DialectRegion {
   final String region;
   final String macroRegion;
   final String state;
+  final String coordinates;
+  final double mapX;
+  final double mapY;
   final String speakers;
   final String description;
   final String history;

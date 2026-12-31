@@ -5,6 +5,7 @@ import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/audio_play_button.dart';
 import '../widgets/phrase_card.dart';
+import '../widgets/region_map_widget.dart';
 
 class DialectDetailScreen extends StatelessWidget {
   const DialectDetailScreen({
@@ -109,7 +110,48 @@ class DialectDetailScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.map_outlined,
+                            color: region.accentColor,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Region Map',
+                              style: textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            region.coordinates,
+                            style: textTheme.labelSmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      RegionMapWidget(
+                        regions: [region],
+                        selectedRegionId: region.id,
+                        height: 170,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
