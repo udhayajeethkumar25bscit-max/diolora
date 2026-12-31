@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fdd3b5a] - 2026-12-31 12:20:26 IST
+
+- **Progression**: `91dc0de` --> `ae01f7d` --> `fdd3b5a`
+- **Old Commit Hash**: `91dc0de`
+- **New Commit Hash**: `fdd3b5a`
+- **Timestamp (IST)**: `2026-12-31 12:20:26 IST`
+- **Commit Message**: `feat(archive): add dialect archive with name, region, and language cards`
+
+### Progression Summary
+Added `DialectArchiveCard` (`Source-Code/lib/widgets/dialect_archive_card.dart`) showing each dialect's name, region, language badge, description preview, phrase count, and speaker estimate.
+Added `DialectArchiveScreen` (`Source-Code/lib/screens/archive_screen.dart`) with a responsive grid/list layout displaying all curated dialects.
+Wired **Archive** into the bottom navigation bar in `app.dart` (`Home`, `Explore`, `Archive`, `Phrases`, `Saved`) so tapping any archive card opens `DialectDetailScreen`.
+Updated `widget_test.dart` to verify the Archive tab and cards, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` (536 bytes) is the latest log file on disk.
+Line 3 records typing `prompt 3. create a dialect archive with cards showing name, region, and language. push and commit this into my github repositary`, directly matching commit `fdd3b5a`.
+All keylogger `.log` files remain untracked and excluded from git commits.
+
+---
+
 ## [91dc0de] - 2026-12-31 12:17:21 IST
 
 - **Progression**: `ee007c7` --> `ac3ffe2` --> `91dc0de`
