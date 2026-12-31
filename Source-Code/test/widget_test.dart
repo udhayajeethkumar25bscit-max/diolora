@@ -152,4 +152,17 @@ void main() {
     expect(find.text('Favorite Dialects (1)'), findsOneWidget);
     expect(find.text('Kongu Tamil'), findsOneWidget);
   });
+
+  testWidgets('Personal Learning Dashboard opens from Home app bar',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Learning Dashboard'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Learning Dashboard'), findsOneWidget);
+    expect(find.text('PERSONAL PROGRESS'), findsOneWidget);
+    expect(find.text('Progress by Dialect'), findsOneWidget);
+  });
 }

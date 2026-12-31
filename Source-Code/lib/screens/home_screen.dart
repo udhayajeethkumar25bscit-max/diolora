@@ -5,6 +5,7 @@ import '../models/dialect_models.dart';
 import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/learn_today_card.dart';
+import 'dashboard_screen.dart';
 import 'dialect_detail_screen.dart';
 import 'matching_game_screen.dart';
 import 'quiz_screen.dart';
@@ -86,6 +87,20 @@ class _HomeScreenState extends State<HomeScreen> {
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
         actions: [
+          IconButton(
+            tooltip: 'Learning Dashboard',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LearningDashboardScreen(
+                    bookmarks: widget.bookmarks,
+                    audio: widget.audio,
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.dashboard_outlined),
+          ),
           IconButton(
             tooltip: widget.isDarkMode ? 'Light mode' : 'Dark mode',
             onPressed: widget.onToggleTheme,
