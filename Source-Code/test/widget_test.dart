@@ -221,4 +221,17 @@ void main() {
     expect(find.text('11.0168° N, 76.9558° E'), findsOneWidget);
     expect(find.text('Explore Kongu Tamil'), findsOneWidget);
   });
+
+  testWidgets('Desktop layout renders side NavigationRail', (tester) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+  });
 }
