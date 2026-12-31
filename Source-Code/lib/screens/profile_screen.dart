@@ -4,6 +4,7 @@ import '../data/dialect_data.dart';
 import '../models/achievement_models.dart';
 import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
+import '../widgets/dialora_logo.dart';
 import 'contribute_screen.dart';
 import 'dashboard_screen.dart';
 import 'dialect_detail_screen.dart';
@@ -69,12 +70,7 @@ class ProfileScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(20),
                   child: Row(
                     children: [
-                      CircleAvatar(
-                        radius: 28,
-                        backgroundColor: scheme.primaryContainer,
-                        foregroundColor: scheme.onPrimaryContainer,
-                        child: const Icon(Icons.person_outline, size: 30),
-                      ),
+                      const DialoraLogo(size: 52),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(

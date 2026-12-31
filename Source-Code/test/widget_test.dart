@@ -1,4 +1,5 @@
 import 'package:dialora/app.dart';
+import 'package:dialora/widgets/dialora_logo.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -172,5 +173,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Dialect Archive'), findsOneWidget);
+  });
+
+  testWidgets('Dialora logo renders in Home app bar', (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DialoraLogo), findsOneWidget);
   });
 }

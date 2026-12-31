@@ -4,6 +4,7 @@ import '../data/dialect_data.dart';
 import '../models/dialect_models.dart';
 import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
+import '../widgets/dialora_logo.dart';
 import '../widgets/learn_today_card.dart';
 import 'contribute_screen.dart';
 import 'dashboard_screen.dart';
@@ -85,10 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Dialora',
-          style: TextStyle(fontWeight: FontWeight.w800),
-        ),
+        title: const DialoraLogo(size: 30, showWordmark: true),
         actions: [
           IconButton(
             tooltip: 'Learning Dashboard',

@@ -9,6 +9,7 @@ import 'screens/saved_screen.dart';
 import 'services/audio_playback_service.dart';
 import 'services/bookmark_service.dart';
 import 'theme/app_theme.dart';
+import 'widgets/dialora_logo.dart';
 import 'widgets/responsive_container.dart';
 
 class _SelectTabIntent extends Intent {
@@ -133,27 +134,9 @@ class _DialoraAppState extends State<DialoraApp> {
                               leading: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 16),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.translate_rounded,
-                                      color:
-                                          Theme.of(context).colorScheme.primary,
-                                    ),
-                                    if (isExtended) ...[
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        'Dialora',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium
-                                            ?.copyWith(
-                                              fontWeight: FontWeight.w800,
-                                            ),
-                                      ),
-                                    ],
-                                  ],
+                                child: DialoraLogo(
+                                  size: 30,
+                                  showWordmark: isExtended,
                                 ),
                               ),
                               destinations: const [
