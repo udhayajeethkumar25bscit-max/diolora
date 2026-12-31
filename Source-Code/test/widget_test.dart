@@ -1,13 +1,33 @@
+import 'package:dialora/app.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:rainwater_calculator/app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('Dialora app shell renders navigation and dialects',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dialora'), findsOneWidget);
+    expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('Phrases'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
+    expect(find.text('Kongu Tamil'), findsOneWidget);
+  });
+
+  testWidgets('Switching to Phrases tab displays category filters',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Phrases'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Greeting'), findsWidgets);
+    expect(find.text('Daily Life'), findsWidgets);
   });
 }
