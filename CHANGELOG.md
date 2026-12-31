@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2f1ca64] - 2026-12-31 12:28:52 IST
+
+- **Progression**: `db0d458` --> `17f55c1` --> `2f1ca64`
+- **Old Commit Hash**: `db0d458`
+- **New Commit Hash**: `2f1ca64`
+- **Timestamp (IST)**: `2026-12-31 12:28:52 IST`
+- **Commit Message**: `feat(audio): add audio playback buttons for dialect examples`
+
+### Progression Summary
+Added `AudioPlaybackService` (`Source-Code/lib/services/audio_playback_service.dart`) to manage active playback state with timed offline playback simulation (ready to wire to TTS or bundled audio assets).
+Added the reusable `AudioPlayButton` widget (`Source-Code/lib/widgets/audio_play_button.dart`) with both full (`Listen` / `Playing...`) and compact icon variants.
+Integrated audio playback buttons onto phrase examples in `PhraseCard` and onto sample words in `DialectDetailScreen`, wiring the shared service through `app.dart`, `HomeScreen`, `ExploreScreen`, `DialectArchiveScreen`, `PhrasesScreen`, and `SavedScreen`.
+Added a widget test in `widget_test.dart` verifying playback state toggling and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 2,013 bytes during this session.
+Line 6 records typing `prompt 7. include an audio playback button for dialect examples. push and commit this into my github repositary.`, matching commit `2f1ca64`.
+Line 7 shows the user drafting Prompt 8 for a "Learn Today" section with a simple dialect lesson.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [db0d458] - 2026-12-31 12:26:42 IST
 
 - **Progression**: `7f3f788` --> `0970075` --> `db0d458`
