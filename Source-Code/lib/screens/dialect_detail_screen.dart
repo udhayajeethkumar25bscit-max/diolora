@@ -24,7 +24,26 @@ class DialectDetailScreen extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(region.name)),
+      appBar: AppBar(
+        title: Text(region.name),
+        actions: [
+          ListenableBuilder(
+            listenable: bookmarks,
+            builder: (context, _) {
+              final isFavorite = bookmarks.isDialectFavorite(region.id);
+              return IconButton(
+                tooltip:
+                    isFavorite ? 'Remove from favorites' : 'Save to favorites',
+                onPressed: () => bookmarks.toggleDialectFavorite(region.id),
+                icon: Icon(
+                  isFavorite ? Icons.favorite : Icons.favorite_border,
+                  color: isFavorite ? const Color(0xFFD32F2F) : null,
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: ListenableBuilder(
         listenable: Listenable.merge([bookmarks, audio]),
         builder: (context, _) {

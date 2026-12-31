@@ -7,10 +7,14 @@ class DialectArchiveCard extends StatelessWidget {
     super.key,
     required this.region,
     required this.onTap,
+    this.isFavorite = false,
+    this.onToggleFavorite,
   });
 
   final DialectRegion region;
   final VoidCallback onTap;
+  final bool isFavorite;
+  final VoidCallback? onToggleFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -22,15 +26,15 @@ class DialectArchiveCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 38,
+                    height: 38,
                     decoration: BoxDecoration(
                       color: region.accentColor.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(12),
@@ -45,38 +49,61 @@ class DialectArchiveCard extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: region.accentColor.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      region.language,
-                      style: textTheme.labelSmall?.copyWith(
-                        color: region.accentColor,
-                        fontWeight: FontWeight.w700,
+                  if (onToggleFavorite != null)
+                    IconButton(
+                      tooltip: isFavorite
+                          ? 'Remove from favorites'
+                          : 'Add to favorites',
+                      visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(
+                        minWidth: 32,
+                        minHeight: 32,
+                      ),
+                      onPressed: onToggleFavorite,
+                      icon: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        size: 20,
+                        color: isFavorite
+                            ? const Color(0xFFD32F2F)
+                            : scheme.onSurfaceVariant,
                       ),
                     ),
-                  ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  color: region.accentColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  region.language,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: region.accentColor,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
               Text(
                 region.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               Row(
                 children: [
                   Icon(
                     Icons.location_on_outlined,
-                    size: 16,
+                    size: 14,
                     color: scheme.onSurfaceVariant,
                   ),
                   const SizedBox(width: 4),
@@ -92,7 +119,7 @@ class DialectArchiveCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Text(
                 region.description,
                 maxLines: 2,
@@ -103,7 +130,7 @@ class DialectArchiveCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Row(
                 children: [
                   Text(

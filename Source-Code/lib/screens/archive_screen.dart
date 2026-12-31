@@ -98,8 +98,11 @@ class _DialectArchiveScreenState extends State<DialectArchiveScreen> {
             ),
         ],
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
+      body: ListenableBuilder(
+        listenable: widget.bookmarks,
+        builder: (context, _) {
+          return LayoutBuilder(
+            builder: (context, constraints) {
           final crossAxisCount = constraints.maxWidth >= 700 ? 3 : 2;
           final useList = constraints.maxWidth < 360;
 
@@ -217,6 +220,10 @@ class _DialectArchiveScreenState extends State<DialectArchiveScreen> {
                         height: 220,
                         child: DialectArchiveCard(
                           region: region,
+                          isFavorite:
+                              widget.bookmarks.isDialectFavorite(region.id),
+                          onToggleFavorite: () =>
+                              widget.bookmarks.toggleDialectFavorite(region.id),
                           onTap: () => _openDialect(region),
                         ),
                       );
@@ -238,6 +245,10 @@ class _DialectArchiveScreenState extends State<DialectArchiveScreen> {
                         final region = filtered[index];
                         return DialectArchiveCard(
                           region: region,
+                          isFavorite:
+                              widget.bookmarks.isDialectFavorite(region.id),
+                          onToggleFavorite: () =>
+                              widget.bookmarks.toggleDialectFavorite(region.id),
                           onTap: () => _openDialect(region),
                         );
                       },
@@ -247,6 +258,8 @@ class _DialectArchiveScreenState extends State<DialectArchiveScreen> {
                 ),
             ],
           );
+          },
+        );
         },
       ),
     );

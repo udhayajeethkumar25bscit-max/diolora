@@ -135,4 +135,21 @@ void main() {
     expect(find.text('Meanings'), findsOneWidget);
     expect(find.text('Matched: 0/5'), findsOneWidget);
   });
+
+  testWidgets('Favorite button saves dialect to Saved tab', (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Archive'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Add to favorites').first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Favorite Dialects (1)'), findsOneWidget);
+    expect(find.text('Kongu Tamil'), findsOneWidget);
+  });
 }
