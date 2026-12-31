@@ -1,11 +1,11 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "Dialora",
+    "short_name": "Dialora",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FAF3EA",
+    "theme_color": "#B84A27",
+    "description": "Dialora — Explore regional dialects, local expressions, cultural context, and pronunciation guides.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
