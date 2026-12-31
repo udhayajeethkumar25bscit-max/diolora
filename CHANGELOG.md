@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [643aaf2] - 2026-12-31 12:35:22 IST
+
+- **Progression**: `f6bd8e7` --> `301b4c1` --> `643aaf2`
+- **Old Commit Hash**: `f6bd8e7`
+- **New Commit Hash**: `643aaf2`
+- **Timestamp (IST)**: `2026-12-31 12:35:22 IST`
+- **Commit Message**: `feat(favorites): add favorite button to save interesting dialects`
+
+### Progression Summary
+Extended `BookmarkService` (`Source-Code/lib/services/bookmark_service.dart`) with offline `SharedPreferences` persistence for favorite dialects (`dialora_favorite_dialects`).
+Added heart **Favorite** buttons (`Icons.favorite` / `Icons.favorite_border`) to `DialectArchiveCard` and the `DialectDetailScreen` app bar.
+Updated `SavedScreen` to display a **Favorite Dialects** section above **Saved Phrases**, with one-tap navigation and unfavorite controls.
+Added a widget test in `widget_test.dart` verifying favoriting a dialect shows it in the **Saved** tab, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 2,766 bytes during this session.
+The latest entry records `prompt 11. create a favorites button to save interesting dialects. push and commit this into my github repositary`, directly matching commit `643aaf2`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [f6bd8e7] - 2026-12-31 12:33:20 IST
 
 - **Progression**: `3535da6` --> `9ec57b8` --> `f6bd8e7`
