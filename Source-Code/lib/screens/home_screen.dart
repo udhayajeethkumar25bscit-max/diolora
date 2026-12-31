@@ -5,6 +5,7 @@ import '../models/dialect_models.dart';
 import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/learn_today_card.dart';
+import 'contribute_screen.dart';
 import 'dashboard_screen.dart';
 import 'dialect_detail_screen.dart';
 import 'matching_game_screen.dart';
@@ -319,6 +320,34 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     subtitle: const Text(
                       'Match dialect words with their meanings',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ContributeDialectScreen(
+                            bookmarks: widget.bookmarks,
+                          ),
+                        ),
+                      );
+                    },
+                    leading: CircleAvatar(
+                      backgroundColor: scheme.tertiaryContainer,
+                      foregroundColor: scheme.onTertiaryContainer,
+                      child: const Icon(Icons.add_comment_outlined),
+                    ),
+                    title: const Text(
+                      'Contribute a Dialect',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Submit local dialects, words, and meanings',
                     ),
                     trailing: const Icon(Icons.chevron_right),
                   ),

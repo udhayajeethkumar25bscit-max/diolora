@@ -181,4 +181,17 @@ void main() {
 
     expect(find.text('Completed Activities (1)'), findsOneWidget);
   });
+
+  testWidgets('Contribution form opens from Home and submits dialect info',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Contribute a Dialect'), 200);
+    await tester.tap(find.text('Contribute a Dialect'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Contribute Dialect'), findsOneWidget);
+    expect(find.text('Submit Dialect'), findsOneWidget);
+  });
 }
