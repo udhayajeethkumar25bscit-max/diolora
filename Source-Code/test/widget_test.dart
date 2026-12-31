@@ -163,6 +163,8 @@ void main() {
 
     expect(find.text('Learning Dashboard'), findsOneWidget);
     expect(find.text('PERSONAL PROGRESS'), findsOneWidget);
+    expect(find.text('Achievements'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Progress by Dialect'), 200);
     expect(find.text('Progress by Dialect'), findsOneWidget);
   });
 

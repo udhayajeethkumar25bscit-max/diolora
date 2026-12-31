@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/dialect_data.dart';
+import '../models/achievement_models.dart';
 import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import 'matching_game_screen.dart';
@@ -40,6 +41,8 @@ class LearningDashboardScreen extends StatelessWidget {
         builder: (context, _) {
           final favDialects = bookmarks.favoriteDialectCount;
           final savedPhrases = bookmarks.count;
+          final achievements = buildAchievements(bookmarks);
+          final unlockedCount = achievements.where((a) => a.unlocked).length;
           final overallRatio = totalDialects + totalPhrases == 0
               ? 0.0
               : (favDialects + savedPhrases) / (totalDialects + totalPhrases);
@@ -166,7 +169,98 @@ class LearningDashboardScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  Text(
+                    'Achievements',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const Spacer(),
+                  Chip(
+                    avatar: const Icon(Icons.emoji_events_outlined, size: 16),
+                    label: Text('$unlockedCount / ${achievements.length} unlocked'),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              for (final achievement in achievements)
+                Card(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 18,
+                              backgroundColor: achievement.unlocked
+                                  ? const Color(0xFFE6F4EA)
+                                  : scheme.surfaceContainerHigh,
+                              foregroundColor: achievement.unlocked
+                                  ? const Color(0xFF2E7D32)
+                                  : scheme.onSurfaceVariant,
+                              child: Icon(
+                                achievement.unlocked
+                                    ? Icons.check_circle
+                                    : achievement.icon,
+                                size: 20,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    achievement.title,
+                                    style: textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    achievement.description,
+                                    style: textTheme.bodySmall?.copyWith(
+                                      color: scheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Text(
+                              '${achievement.current.clamp(0, achievement.target)}/${achievement.target}',
+                              style: textTheme.labelMedium?.copyWith(
+                                color: achievement.unlocked
+                                    ? const Color(0xFF2E7D32)
+                                    : scheme.onSurfaceVariant,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: LinearProgressIndicator(
+                            value: achievement.progress,
+                            minHeight: 6,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              achievement.unlocked
+                                  ? const Color(0xFF2E7D32)
+                                  : scheme.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 12),
               Text(
                 'Progress by Dialect',
                 style: textTheme.titleMedium?.copyWith(
