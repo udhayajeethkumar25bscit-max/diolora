@@ -122,4 +122,17 @@ void main() {
     expect(find.text('Question 1 of 5'), findsOneWidget);
     expect(find.text('What does this word mean?'), findsOneWidget);
   });
+
+  testWidgets('Word Matching Game opens from Home screen', (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Word Matching Game'), 200);
+    await tester.tap(find.text('Word Matching Game'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Words'), findsOneWidget);
+    expect(find.text('Meanings'), findsOneWidget);
+    expect(find.text('Matched: 0/5'), findsOneWidget);
+  });
 }

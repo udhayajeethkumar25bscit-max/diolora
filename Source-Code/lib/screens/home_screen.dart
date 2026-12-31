@@ -6,6 +6,7 @@ import '../services/audio_playback_service.dart';
 import '../services/bookmark_service.dart';
 import '../widgets/learn_today_card.dart';
 import 'dialect_detail_screen.dart';
+import 'matching_game_screen.dart';
 import 'quiz_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -265,6 +266,32 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     subtitle: const Text(
                       'Test your knowledge with 5 quick questions',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const MatchingGameScreen(),
+                        ),
+                      );
+                    },
+                    leading: CircleAvatar(
+                      backgroundColor: scheme.secondaryContainer,
+                      foregroundColor: scheme.onSecondaryContainer,
+                      child: const Icon(Icons.extension_outlined),
+                    ),
+                    title: const Text(
+                      'Word Matching Game',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Match dialect words with their meanings',
                     ),
                     trailing: const Icon(Icons.chevron_right),
                   ),
