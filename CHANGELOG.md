@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [14c3769] - 2026-12-31 12:30:37 IST
+
+- **Progression**: `2f1ca64` --> `98f6302` --> `14c3769`
+- **Old Commit Hash**: `2f1ca64`
+- **New Commit Hash**: `14c3769`
+- **Timestamp (IST)**: `2026-12-31 12:30:37 IST`
+- **Commit Message**: `feat(learn): add Learn Today section with daily dialect lesson`
+
+### Progression Summary
+Added `LearnTodayCard` (`Source-Code/lib/widgets/learn_today_card.dart`) showcasing a daily mini-lesson rotating through the six regional dialects by day of the month.
+Included the featured expression, phonetic pronunciation, `AudioPlayButton`, English meaning, standard equivalent, and a quick pronunciation tip.
+Added a **Mark Learned** completion toggle and a **Full Lesson** button opening `DialectDetailScreen`, integrated directly onto `HomeScreen`.
+Updated `widget_test.dart` to verify the Learn Today section and completion toggle, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 2,243 bytes during this session.
+Line 7 records typing `prompt 8. create a 'learn today' section with a simple dialect lesson. push and commit this into my github repositary`, directly matching commit `14c3769`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [2f1ca64] - 2026-12-31 12:28:52 IST
 
 - **Progression**: `db0d458` --> `17f55c1` --> `2f1ca64`
