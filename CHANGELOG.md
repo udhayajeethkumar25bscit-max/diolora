@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [dc386fb] - 2026-12-31 12:45:15 IST
+
+- **Progression**: `be53ce6` --> `a5116a7` --> `dc386fb`
+- **Old Commit Hash**: `be53ce6`
+- **New Commit Hash**: `dc386fb`
+- **Timestamp (IST)**: `2026-12-31 12:45:15 IST`
+- **Commit Message**: `feat(maps): add offline region maps to locate dialect areas`
+
+### Progression Summary
+Added `coordinates`, `mapX`, and `mapY` fields to `DialectRegion` in `dialect_models.dart` and populated geographic coordinates for all six dialects in `dialect_data.dart`.
+Built the offline `RegionMapWidget` (`Source-Code/lib/widgets/region_map_widget.dart`) with a `CustomPaint` grid map, compass badge, stylized landmass silhouettes, and interactive location pins.
+Added `RegionMapScreen` (`Source-Code/lib/screens/region_map_screen.dart`) with pin/chip selection and an info card showing region, state, language, and coordinates, plus embedded a compact map inside `DialectDetailScreen`.
+Added a **Dialect Region Maps** card on `HomeScreen`, updated `widget_test.dart`, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 3,646 bytes during this session.
+The latest line records `prompt 17. add region maps to help users locate dialects areas. push and commit this into my github repositary`, directly matching commit `dc386fb`.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [be53ce6] - 2026-12-31 12:43:32 IST
 
 - **Progression**: `a852701` --> `0259e40` --> `be53ce6`
