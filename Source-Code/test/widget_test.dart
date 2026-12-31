@@ -1,5 +1,6 @@
 import 'package:dialora/app.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -7,27 +8,26 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('Dialora app shell renders navigation and dialects',
+  testWidgets('Dialora app shell renders Home page and search bar',
       (tester) async {
     await tester.pumpWidget(const DialoraApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Dialora'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Phrases'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);
-    expect(find.text('Kongu Tamil'), findsOneWidget);
+    expect(find.text('Discover the voices behind every region'), findsOneWidget);
   });
 
-  testWidgets('Switching to Phrases tab displays category filters',
-      (tester) async {
+  testWidgets('Home search bar filters regional dialects', (tester) async {
     await tester.pumpWidget(const DialoraApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Phrases'));
+    await tester.enterText(find.byType(TextField).first, 'Scots');
     await tester.pumpAndSettle();
 
-    expect(find.text('Greeting'), findsWidgets);
-    expect(find.text('Daily Life'), findsWidgets);
+    expect(find.text('1 result for "Scots"'), findsOneWidget);
+    expect(find.text('Scots'), findsOneWidget);
   });
 }

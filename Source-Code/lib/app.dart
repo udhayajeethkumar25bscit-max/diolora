@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/explore_screen.dart';
+import 'screens/home_screen.dart';
 import 'screens/phrases_screen.dart';
 import 'screens/saved_screen.dart';
 import 'services/bookmark_service.dart';
@@ -40,6 +41,12 @@ class _DialoraAppState extends State<DialoraApp> {
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
+      HomeScreen(
+        bookmarks: _bookmarks,
+        isDarkMode: _themeMode == ThemeMode.dark,
+        onToggleTheme: _toggleTheme,
+        onExploreTap: () => setState(() => _selectedIndex = 1),
+      ),
       ExploreScreen(
         bookmarks: _bookmarks,
         isDarkMode: _themeMode == ThemeMode.dark,
@@ -62,6 +69,11 @@ class _DialoraAppState extends State<DialoraApp> {
           onDestinationSelected: (index) =>
               setState(() => _selectedIndex = index),
           destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Home',
+            ),
             NavigationDestination(
               icon: Icon(Icons.explore_outlined),
               selectedIcon: Icon(Icons.explore),
