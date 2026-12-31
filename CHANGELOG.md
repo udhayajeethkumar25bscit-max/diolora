@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [83920c5] - 2026-12-31 12:22:30 IST
+
+- **Progression**: `fdd3b5a` --> `6fe74ab` --> `83920c5`
+- **Old Commit Hash**: `fdd3b5a`
+- **New Commit Hash**: `83920c5`
+- **Timestamp (IST)**: `2026-12-31 12:22:30 IST`
+- **Commit Message**: `feat(filters): add region, state, and language filters to dialect archive`
+
+### Progression Summary
+Added `macroRegion` and `state` fields to `DialectRegion` in `dialect_models.dart` and populated them for all six dialects in `dialect_data.dart`.
+Converted `DialectArchiveScreen` (`Source-Code/lib/screens/archive_screen.dart`) to a stateful screen with interactive chip filters for **Region**, **State**, and **Language**.
+Added live result counts, **Clear** / **Reset filters** actions, and an empty-state card when combined filters return zero matches.
+Updated `widget_test.dart` to verify filtering by state and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 902 bytes for this session.
+Line 4 records typing `prompt 4. add filter for region, state, and language. push and commit this into my github repositary.`, matching commit `83920c5`.
+It also shows the user beginning to draft Prompt 5 for a dialect details page with history and pronunciation.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [fdd3b5a] - 2026-12-31 12:20:26 IST
 
 - **Progression**: `91dc0de` --> `ae01f7d` --> `fdd3b5a`
