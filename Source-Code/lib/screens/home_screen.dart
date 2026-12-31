@@ -255,8 +255,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   phrase: todayPhrase,
                   audio: widget.audio,
                   isCompleted: _lessonCompleted,
-                  onToggleComplete: () =>
-                      setState(() => _lessonCompleted = !_lessonCompleted),
+                  onToggleComplete: () {
+                    final next = !_lessonCompleted;
+                    setState(() => _lessonCompleted = next);
+                    if (next) {
+                      widget.bookmarks.recordActivity(
+                        'Learn Today • ${todayRegion.name}',
+                      );
+                    }
+                  },
                   onOpenLesson: () => _openDialect(todayRegion),
                 ),
                 const SizedBox(height: 12),
@@ -266,7 +273,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (_) => QuizScreen(audio: widget.audio),
+                          builder: (_) => QuizScreen(
+                            audio: widget.audio,
+                            bookmarks: widget.bookmarks,
+                          ),
                         ),
                       );
                     },
@@ -292,7 +302,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (_) => const MatchingGameScreen(),
+                          builder: (_) => MatchingGameScreen(
+                            bookmarks: widget.bookmarks,
+                          ),
                         ),
                       );
                     },

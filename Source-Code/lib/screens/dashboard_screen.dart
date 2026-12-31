@@ -139,9 +139,29 @@ class LearningDashboardScreen extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _MetricCard(
+                      icon: Icons.check_circle_outline,
+                      label: 'Activities Done',
+                      value: '${bookmarks.completedActivityCount}',
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: _MetricCard(
                       icon: Icons.menu_book_outlined,
                       label: 'Sample Words',
                       value: '$totalWords',
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _MetricCard(
+                      icon: Icons.public_outlined,
+                      label: 'Total Dialects',
+                      value: '$totalDialects',
                     ),
                   ),
                 ],
@@ -208,6 +228,34 @@ class LearningDashboardScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+              if (bookmarks.completedActivities.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Text(
+                  'Completed Activities (${bookmarks.completedActivityCount})',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                for (final activity in bookmarks.completedActivities.take(5))
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      dense: true,
+                      leading: Icon(
+                        Icons.check_circle,
+                        color: scheme.primary,
+                        size: 20,
+                      ),
+                      title: Text(
+                        activity,
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
               const SizedBox(height: 14),
               Text(
                 'Practice Activities',
@@ -223,7 +271,10 @@ class LearningDashboardScreen extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                            builder: (_) => QuizScreen(audio: audio),
+                            builder: (_) => QuizScreen(
+                              audio: audio,
+                              bookmarks: bookmarks,
+                            ),
                           ),
                         );
                       },
@@ -237,7 +288,9 @@ class LearningDashboardScreen extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                            builder: (_) => const MatchingGameScreen(),
+                            builder: (_) => MatchingGameScreen(
+                              bookmarks: bookmarks,
+                            ),
                           ),
                         );
                       },

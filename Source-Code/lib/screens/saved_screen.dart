@@ -37,8 +37,11 @@ class SavedScreen extends StatelessWidget {
           final savedPhrases = allPhrases
               .where((phrase) => bookmarks.isSaved(phrase.id))
               .toList(growable: false);
+          final completedActivities = bookmarks.completedActivities;
 
-          if (favoriteDialects.isEmpty && savedPhrases.isEmpty) {
+          if (favoriteDialects.isEmpty &&
+              savedPhrases.isEmpty &&
+              completedActivities.isEmpty) {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(32),
@@ -59,7 +62,7 @@ class SavedScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Tap the heart icon on any dialect or the bookmark icon on any phrase to keep it here offline.',
+                      'Tap the heart icon on any dialect, bookmark a phrase, or complete a lesson/quiz to see it here.',
                       textAlign: TextAlign.center,
                       style: textTheme.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
@@ -120,6 +123,31 @@ class SavedScreen extends StatelessWidget {
                           Icons.favorite,
                           color: Color(0xFFD32F2F),
                         ),
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 16),
+              ],
+              if (completedActivities.isNotEmpty) ...[
+                Text(
+                  'Completed Activities (${completedActivities.length})',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                for (final activity in completedActivities)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      dense: true,
+                      leading: Icon(
+                        Icons.check_circle,
+                        color: scheme.primary,
+                      ),
+                      title: Text(
+                        activity,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
                   ),

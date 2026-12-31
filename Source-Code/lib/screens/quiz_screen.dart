@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/dialect_data.dart';
 import '../models/dialect_models.dart';
 import '../services/audio_playback_service.dart';
+import '../services/bookmark_service.dart';
 import '../widgets/audio_play_button.dart';
 
 class _QuizQuestion {
@@ -24,9 +25,14 @@ class _QuizQuestion {
 }
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key, required this.audio});
+  const QuizScreen({
+    super.key,
+    required this.audio,
+    this.bookmarks,
+  });
 
   final AudioPlaybackService audio;
+  final BookmarkService? bookmarks;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -91,6 +97,9 @@ class _QuizScreenState extends State<QuizScreen> {
     setState(() {
       if (_currentIndex + 1 >= _questions.length) {
         _finished = true;
+        widget.bookmarks?.recordActivity(
+          'Dialect Quiz • Scored $_score/${_questions.length}',
+        );
       } else {
         _currentIndex += 1;
         _selectedOption = null;

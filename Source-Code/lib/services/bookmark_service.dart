@@ -6,18 +6,25 @@ class BookmarkService extends ChangeNotifier {
 
   static const _phrasesStorageKey = 'dialora_saved_phrases';
   static const _dialectsStorageKey = 'dialora_favorite_dialects';
+  static const _activitiesStorageKey = 'dialora_completed_activities';
 
   final Set<String> _savedIds = <String>{};
   final Set<String> _favoriteDialectIds = <String>{};
+  final List<String> _completedActivities = <String>[];
   SharedPreferences? _prefs;
 
   Set<String> get savedIds => Set.unmodifiable(_savedIds);
 
   Set<String> get favoriteDialectIds => Set.unmodifiable(_favoriteDialectIds);
 
+  List<String> get completedActivities =>
+      List.unmodifiable(_completedActivities);
+
   int get count => _savedIds.length;
 
   int get favoriteDialectCount => _favoriteDialectIds.length;
+
+  int get completedActivityCount => _completedActivities.length;
 
   bool isSaved(String phraseId) => _savedIds.contains(phraseId);
 
@@ -30,12 +37,17 @@ class BookmarkService extends ChangeNotifier {
         _prefs!.getStringList(_phrasesStorageKey) ?? const <String>[];
     final storedDialects =
         _prefs!.getStringList(_dialectsStorageKey) ?? const <String>[];
+    final storedActivities =
+        _prefs!.getStringList(_activitiesStorageKey) ?? const <String>[];
     _savedIds
       ..clear()
       ..addAll(storedPhrases);
     _favoriteDialectIds
       ..clear()
       ..addAll(storedDialects);
+    _completedActivities
+      ..clear()
+      ..addAll(storedActivities);
     notifyListeners();
   }
 
@@ -64,6 +76,19 @@ class BookmarkService extends ChangeNotifier {
     await _prefs!.setStringList(
       _dialectsStorageKey,
       _favoriteDialectIds.toList(growable: false),
+    );
+  }
+
+  Future<void> recordActivity(String entry) async {
+    _completedActivities.insert(0, entry);
+    if (_completedActivities.length > 20) {
+      _completedActivities.removeRange(20, _completedActivities.length);
+    }
+    notifyListeners();
+    _prefs ??= await SharedPreferences.getInstance();
+    await _prefs!.setStringList(
+      _activitiesStorageKey,
+      _completedActivities.toList(growable: false),
     );
   }
 }

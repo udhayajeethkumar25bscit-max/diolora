@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/dialect_data.dart';
 import '../models/dialect_models.dart';
+import '../services/bookmark_service.dart';
 
 class _MatchPair {
   const _MatchPair({
@@ -22,7 +23,9 @@ class _MatchPair {
 }
 
 class MatchingGameScreen extends StatefulWidget {
-  const MatchingGameScreen({super.key});
+  const MatchingGameScreen({super.key, this.bookmarks});
+
+  final BookmarkService? bookmarks;
 
   @override
   State<MatchingGameScreen> createState() => _MatchingGameScreenState();
@@ -96,6 +99,11 @@ class _MatchingGameScreenState extends State<MatchingGameScreen> {
         _matchedIds.add(id);
         _selectedWordId = null;
         _wrongPairMessage = null;
+        if (_matchedIds.length == _words.length) {
+          widget.bookmarks?.recordActivity(
+            'Matching Game • ${_words.length} pairs in $_attempts attempts',
+          );
+        }
       } else {
         _wrongPairMessage = 'Not a match yet — try again!';
         _selectedWordId = null;

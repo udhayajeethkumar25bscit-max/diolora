@@ -165,4 +165,18 @@ void main() {
     expect(find.text('PERSONAL PROGRESS'), findsOneWidget);
     expect(find.text('Progress by Dialect'), findsOneWidget);
   });
+
+  testWidgets('Completed Learn Today activity appears in Saved tab',
+      (tester) async {
+    await tester.pumpWidget(const DialoraApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Mark Learned'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Completed Activities (1)'), findsOneWidget);
+  });
 }
