@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7f3f788] - 2026-12-31 12:24:41 IST
+
+- **Progression**: `83920c5` --> `abae5e4` --> `7f3f788`
+- **Old Commit Hash**: `83920c5`
+- **New Commit Hash**: `7f3f788`
+- **Timestamp (IST)**: `2026-12-31 12:24:41 IST`
+- **Commit Message**: `feat(details): add history and pronunciation guide to dialect details page`
+
+### Progression Summary
+Added `history` and `pronunciationNotes` fields to `DialectRegion` in `dialect_models.dart` and populated authentic origin notes and pronunciation tips for all six dialects in `dialect_data.dart`.
+Enhanced `DialectDetailScreen` (`Source-Code/lib/screens/dialect_detail_screen.dart`) with a **History & Origins** card and a **Pronunciation Guide** card above the phrase list.
+Expanded the header chips to display language, state, speaker estimate, and macro-region alongside each dialect's signature word.
+Added a widget test in `widget_test.dart` verifying both sections open cleanly, and confirmed zero issues with `dart analyze lib test`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-00-05.log` grew to 1,119 bytes during this session.
+Line 4 records typing `prompt 5. create a dialect details page with history and pronunciation. push and commit this into my github repositary.`, matching commit `7f3f788`.
+Line 5 shows the user drafting Prompt 6 for sample words and meanings per dialect.
+All keylogger `.log` files remain untracked and excluded from commits.
+
+---
+
 ## [83920c5] - 2026-12-31 12:22:30 IST
 
 - **Progression**: `fdd3b5a` --> `6fe74ab` --> `83920c5`
